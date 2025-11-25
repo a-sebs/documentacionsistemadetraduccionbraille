@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Guía de Desarrollo &#8212; Sistema de Transcripción Braille</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=44f98d37" />
+    <script src="_static/documentation_options.js?v=4936afed"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=f85f4cfb"></script>
+    <link rel="author" title="Sobre este documento" href="about.html" />
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Búsqueda" href="search.html" />
+    <link rel="next" title="Acerca del Proyecto" href="about.html" />
+    <link rel="prev" title="Datos (Data)" href="modules/data.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Sistema-Transcripcion-Braille</a></h1>
+
+
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=DJoel07&repo=Sistema-Transcripcion-Braille&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir a" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegación</h3>
+<p class="caption" role="heading"><span class="caption-text">Contenidos:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Guía de Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Referencia de módulos</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Guía de Desarrollo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#arquitectura-del-proyecto">Arquitectura del Proyecto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#estructura-del-codigo">Estructura del Código</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#flujo-de-solicitud">Flujo de Solicitud</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuracion-de-ambiente">Configuración de Ambiente</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#desarrollo-local">Desarrollo Local</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#convenciones-de-codigo">Convenciones de Código</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pruebas-unitarias">Pruebas Unitarias</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#documentacion-del-codigo">Documentación del Código</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workflow-con-git">Workflow con Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deployment">Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recursos-utiles">Recursos Útiles</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Información adicional:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">Acerca del Proyecto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">Licencia</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="modules/data.html" title="capítulo anterior">Datos (Data)</a></li>
+      <li>Next: <a href="about.html" title="próximo capítulo">Acerca del Proyecto</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="guia-de-desarrollo">
+<h1>Guía de Desarrollo<a class="headerlink" href="#guia-de-desarrollo" title="Link to this heading">¶</a></h1>
+<section id="arquitectura-del-proyecto">
+<h2>Arquitectura del Proyecto<a class="headerlink" href="#arquitectura-del-proyecto" title="Link to this heading">¶</a></h2>
+<p>El proyecto sigue una <strong>Arquitectura de Tres Capas</strong>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────┐
+│   Capa de Presentación (Frontend)  │
+│   HTML/CSS/JavaScript               │
+└─────────────────┬───────────────────┘
+                  │
+┌─────────────────▼───────────────────┐
+│   Capa de Lógica de Negocio        │
+│   Flask + Motor de Transcripción    │
+└─────────────────┬───────────────────┘
+                  │
+┌─────────────────▼───────────────────┐
+│   Capa de Datos                     │
+│   Mapeos Braille (JSON/Python)      │
+└─────────────────────────────────────┘
+</pre></div>
+</div>
+</section>
+<section id="estructura-del-codigo">
+<h2>Estructura del Código<a class="headerlink" href="#estructura-del-codigo" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>src/
+├── __init__.py
+├── controllers/
+│   ├── __init__.py
+│   └── routes.py              # Endpoints Flask
+├── core/
+│   ├── __init__.py
+│   ├── transcription_engine.py # Motor de transcripción
+│   └── signage_generator.py   # Generador de PDF
+├── services/
+│   ├── __init__.py
+│   └── transcription_service.py # Lógica de negocio
+├── data/
+│   ├── __init__.py
+│   └── braille_mappings.py     # Mapeos Braille
+├── templates/
+│   └── index.html              # Frontend
+└── static/
+    ├── css/
+    │   └── styles.css
+    └── js/
+        └── app.js
+</pre></div>
+</div>
+</section>
+<section id="flujo-de-solicitud">
+<h2>Flujo de Solicitud<a class="headerlink" href="#flujo-de-solicitud" title="Link to this heading">¶</a></h2>
+<p>Una solicitud de transcripción sigue este flujo:</p>
+<ol class="arabic simple">
+<li><p><strong>Frontend (JavaScript)</strong> → Envía JSON con texto a transcribir</p></li>
+<li><p><strong>Controlador (routes.py)</strong> → Recibe solicitud en <code class="docutils literal notranslate"><span class="pre">/api/transcribe</span></code></p></li>
+<li><p><strong>Servicio (transcription_service.py)</strong> → Orquesta la lógica</p></li>
+<li><p><strong>Motor (transcription_engine.py)</strong> → Realiza la transcripción</p></li>
+<li><p><strong>Datos (braille_mappings.py)</strong> → Proporciona mapeos</p></li>
+<li><p><strong>Respuesta</strong> → JSON con resultado regresa al frontend</p></li>
+</ol>
+</section>
+<section id="configuracion-de-ambiente">
+<h2>Configuración de Ambiente<a class="headerlink" href="#configuracion-de-ambiente" title="Link to this heading">¶</a></h2>
+<p>Las variables de entorno se configuran en el archivo <code class="docutils literal notranslate"><span class="pre">.env</span></code> o por línea de comandos:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configuración Flask</span>
+<span class="nv">FLASK_APP</span><span class="o">=</span>app.py
+<span class="nv">FLASK_ENV</span><span class="o">=</span>development<span class="w">      </span><span class="c1"># development, production, testing</span>
+<span class="nv">FLASK_HOST</span><span class="o">=</span><span class="m">0</span>.0.0.0
+<span class="nv">FLASK_PORT</span><span class="o">=</span><span class="m">5000</span>
+
+<span class="c1"># Configuración de seguridad</span>
+<span class="nv">SECRET_KEY</span><span class="o">=</span>tu-clave-secreta-aqui
+</pre></div>
+</div>
+</section>
+<section id="desarrollo-local">
+<h2>Desarrollo Local<a class="headerlink" href="#desarrollo-local" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p><strong>Crear rama de feature:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>develop
+git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature/mi-nueva-funcionalidad
+</pre></div>
+</div>
+</li>
+<li><p><strong>Instalar dependencias de desarrollo:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+pip<span class="w"> </span>install<span class="w"> </span>pytest<span class="w"> </span>pytest-cov
+</pre></div>
+</div>
+</li>
+<li><p><strong>Escribir código y tests:</strong></p>
+<p>Mantén la cobertura de tests por encima del 80%.</p>
+</li>
+<li><p><strong>Ejecutar tests:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>tests/<span class="w"> </span>-v
+pytest<span class="w"> </span>tests/<span class="w"> </span>--cov<span class="o">=</span>src<span class="w"> </span>--cov-report<span class="o">=</span>html
+</pre></div>
+</div>
+</li>
+<li><p><strong>Hacer commit con mensajes convencionales:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;feat: descripción de la funcionalidad&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;fix: descripción del fix&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;docs: descripción de cambios en docs&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Hacer push y crear Pull Request:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature/mi-nueva-funcionalidad
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="convenciones-de-codigo">
+<h2>Convenciones de Código<a class="headerlink" href="#convenciones-de-codigo" title="Link to this heading">¶</a></h2>
+<p><strong>Python Style Guide (PEP 8)</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Bueno</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">transcribe_text</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transcribe texto español a Braille.&quot;&quot;&quot;</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">map_to_braille</span><span class="p">(</span><span class="n">char</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+<span class="c1"># Malo</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">trans</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="n">r</span><span class="o">=</span><span class="p">[]</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Documentación de funciones:</strong></p>
+<p>Todas las funciones deben tener docstrings siguiendo Google style:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">calculate_distance</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y2</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calcula la distancia euclidiana entre dos puntos.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x1: Coordenada X del primer punto</span>
+<span class="sd">        y1: Coordenada Y del primer punto</span>
+<span class="sd">        x2: Coordenada X del segundo punto</span>
+<span class="sd">        y2: Coordenada Y del segundo punto</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        float: La distancia euclidiana entre los dos puntos</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: Si las coordenadas no son números</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; distance = calculate_distance(0, 0, 3, 4)</span>
+<span class="sd">        &gt;&gt;&gt; print(distance)</span>
+<span class="sd">        5.0</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="pruebas-unitarias">
+<h2>Pruebas Unitarias<a class="headerlink" href="#pruebas-unitarias" title="Link to this heading">¶</a></h2>
+<p>Usa pytest para las pruebas:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.core.transcription_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrailleTranscriptionEngine</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">engine</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">BrailleTranscriptionEngine</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_transcribe_simple_letter</span><span class="p">(</span><span class="n">engine</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="s1">&#39;⠁&#39;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_transcribe_multiple_letters</span><span class="p">(</span><span class="n">engine</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="s1">&#39;ab&#39;</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="s1">&#39;⠁⠃&#39;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_unsupported_character</span><span class="p">(</span><span class="n">engine</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">engine</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="s1">&#39;@&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ejecución de pruebas:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ejecutar todas las pruebas</span>
+pytest
+
+<span class="c1"># Ejecutar con verbose</span>
+pytest<span class="w"> </span>-v
+
+<span class="c1"># Ejecutar con cobertura</span>
+pytest<span class="w"> </span>--cov<span class="o">=</span>src<span class="w"> </span>tests/
+
+<span class="c1"># Ejecutar una prueba específica</span>
+pytest<span class="w"> </span>tests/test_transcription_engine.py::test_transcribe_simple_letter
+</pre></div>
+</div>
+</section>
+<section id="documentacion-del-codigo">
+<h2>Documentación del Código<a class="headerlink" href="#documentacion-del-codigo" title="Link to this heading">¶</a></h2>
+<p>Genera documentación automática con Sphinx:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>source/
+make<span class="w"> </span>html
+<span class="c1"># O en Windows:</span>
+make.bat<span class="w"> </span>html
+</pre></div>
+</div>
+<p>La documentación generada estará en <code class="docutils literal notranslate"><span class="pre">build/html/index.html</span></code>.</p>
+</section>
+<section id="workflow-con-git">
+<h2>Workflow con Git<a class="headerlink" href="#workflow-con-git" title="Link to this heading">¶</a></h2>
+<p><strong>Feature Branch Workflow:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Crear rama desde develop</span>
+git<span class="w"> </span>checkout<span class="w"> </span>develop
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>develop
+git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature/nombre-funcionalidad
+
+<span class="c1"># 2. Hacer cambios y commits</span>
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;feat: descripción&quot;</span>
+
+<span class="c1"># 3. Push a repositorio remoto</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature/nombre-funcionalidad
+
+<span class="c1"># 4. Crear Pull Request en GitHub</span>
+
+<span class="c1"># 5. Una vez aprobado, merge a develop</span>
+git<span class="w"> </span>checkout<span class="w"> </span>develop
+git<span class="w"> </span>merge<span class="w"> </span>feature/nombre-funcionalidad
+
+<span class="c1"># 6. Delete rama local y remota</span>
+git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>feature/nombre-funcionalidad
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>--delete<span class="w"> </span>feature/nombre-funcionalidad
+</pre></div>
+</div>
+<p><strong>Versioning:</strong></p>
+<p>Usamos Semantic Versioning (MAJOR.MINOR.PATCH):</p>
+<ul class="simple">
+<li><p><strong>MAJOR:</strong> Cambios incompatibles con versiones anteriores</p></li>
+<li><p><strong>MINOR:</strong> Nuevas funcionalidades compatibles hacia atrás</p></li>
+<li><p><strong>PATCH:</strong> Correcciones de bugs</p></li>
+</ul>
+</section>
+<section id="deployment">
+<h2>Deployment<a class="headerlink" href="#deployment" title="Link to this heading">¶</a></h2>
+<p><strong>Producción (Docker):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Construir imagen</span>
+docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>braille-transcriptor:1.0<span class="w"> </span>.
+
+<span class="c1"># Ejecutar contenedor</span>
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">5000</span>:5000<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">FLASK_ENV</span><span class="o">=</span>production<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">SECRET_KEY</span><span class="o">=</span>tu-clave-segura<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>braille-app<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>braille-transcriptor:1.0
+</pre></div>
+</div>
+<p><strong>Notas importantes:</strong></p>
+<ul class="simple">
+<li><p>Siempre usa una <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code> diferente en producción</p></li>
+<li><p>Asegúrate de que <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">False</span></code> en producción</p></li>
+<li><p>Configura un reverse proxy (nginx) delante de Flask</p></li>
+<li><p>Usa un gestor de procesos (gunicorn, uWSGI) para múltiples workers</p></li>
+</ul>
+</section>
+<section id="recursos-utiles">
+<h2>Recursos Útiles<a class="headerlink" href="#recursos-utiles" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://flask.palletsprojects.com/">Flask Documentation</a></p></li>
+<li><p><a class="reference external" href="https://www.reportlab.com/docs/reportlab-userguide.pdf">ReportLab Documentation</a></p></li>
+<li><p><a class="reference external" href="https://unicode-table.com/en/blocks/braille-patterns/">Unicode Braille Patterns</a></p></li>
+<li><p><a class="reference external" href="https://docs.pytest.org/">Pytest Documentation</a></p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/">Sphinx Documentation</a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2025, Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/development.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+    <a href="https://github.com/DJoel07/Sistema-Transcripcion-Braille" class="github">
+        <img src="_static/github-banner.svg" alt="Fork me on GitHub" class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

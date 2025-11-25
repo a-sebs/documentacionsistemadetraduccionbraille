@@ -1,0 +1,46 @@
+Servicios
+=========
+
+.. automodule:: src.services.transcription_service
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+**Descripción:**
+
+El servicio de transcripción actúa como intermediario entre los controladores
+y el motor de transcripción, proporcionando una interfaz de alto nivel con
+manejo de errores y funcionalidades adicionales como la generación de PDF.
+
+**Métodos principales:**
+
+- ``transcribe_text(text)`` - Transcribe texto a Braille
+- ``validate_text(text)`` - Valida si un texto puede ser transcrito
+- ``generate_signage(original_text, braille_text)`` - Genera PDF con señalética
+
+**Ejemplo de uso:**
+
+.. code-block:: python
+
+   from src.services.transcription_service import TranscriptionService
+
+   service = TranscriptionService()
+   
+   # Transcribir texto
+   result = service.transcribe_text("Hola Mundo")
+   if result['success']:
+       print(f"Braille: {result['braille_text']}")
+   else:
+       print(f"Error: {result['error_message']}")
+   
+   # Validar texto
+   validation = service.validate_text("Hola @")
+   print(f"Válido: {validation['valid']}")
+   if not validation['valid']:
+       print(f"Caracteres no soportados: {validation['unsupported_characters']}")
+   
+   # Generar signage
+   pdf_result = service.generate_signage("Hola", "⠓⠕⠇⠁")
+   if pdf_result['success']:
+       with open("output.pdf", "wb") as f:
+           f.write(pdf_result['pdf_buffer'].getvalue())

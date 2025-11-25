@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>src.controllers.routes &#8212; Sistema de Transcripción Braille</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=44f98d37" />
+    <script src="../../../_static/documentation_options.js?v=4936afed"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=f85f4cfb"></script>
+    <link rel="author" title="Sobre este documento" href="../../../about.html" />
+    <link rel="index" title="Índice" href="../../../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../../../search.html" />
+   
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../../index.html">Sistema-Transcripcion-Braille</a></h1>
+
+
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=DJoel07&repo=Sistema-Transcripcion-Braille&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir a" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegación</h3>
+<p class="caption" role="heading"><span class="caption-text">Contenidos:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Guía de Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">Referencia de módulos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Guía de Desarrollo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Información adicional:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../about.html">Acerca del Proyecto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../license.html">Licencia</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../../index.html">Documentation overview</a><ul>
+  <li><a href="../../index.html">Código de módulo</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Código fuente para src.controllers.routes</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Controlador de Rutas Web</span>
+
+<span class="sd">Este módulo define las rutas y controladores de la aplicación Flask,</span>
+<span class="sd">siguiendo el patrón MVC (Model-View-Controller).</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Blueprint</span><span class="p">,</span> <span class="n">render_template</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">jsonify</span><span class="p">,</span> <span class="n">send_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.services.transcription_service</span><span class="w"> </span><span class="kn">import</span> <span class="n">TranscriptionService</span>
+
+
+<span class="c1"># Crear blueprint para organizar rutas</span>
+<span class="n">main_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s1">&#39;main&#39;</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1"># Instanciar servicio (Dependency Injection simple)</span>
+<span class="n">transcription_service</span> <span class="o">=</span> <span class="n">TranscriptionService</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="index">
+<a class="viewcode-back" href="../../../modules/controllers.html#src.controllers.routes.index">[documentos]</a>
+<span class="nd">@main_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Renderiza la página principal de la aplicación.</span>
+<span class="sd">    </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        str: HTML de la página principal</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span><span class="s1">&#39;index.html&#39;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="transcribe">
+<a class="viewcode-back" href="../../../modules/controllers.html#src.controllers.routes.transcribe">[documentos]</a>
+<span class="nd">@main_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/transcribe&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">transcribe</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Endpoint para transcribir texto a Braille.</span>
+<span class="sd">    </span>
+<span class="sd">    Espera JSON con formato: {&quot;text&quot;: &quot;texto a transcribir&quot;}</span>
+<span class="sd">    </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        JSON: Resultado de la transcripción</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">get_json</span><span class="p">()</span>
+    
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span> <span class="ow">or</span> <span class="s1">&#39;text&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span>
+            <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="s1">&#39;Formato de solicitud inválido. Se requiere el campo &quot;text&quot;.&#39;</span>
+        <span class="p">}),</span> <span class="mi">400</span>
+    
+    <span class="n">text</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;text&#39;</span><span class="p">]</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">transcription_service</span><span class="o">.</span><span class="n">transcribe_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;success&#39;</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">200</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">400</span></div>
+
+
+
+<div class="viewcode-block" id="validate">
+<a class="viewcode-back" href="../../../modules/controllers.html#src.controllers.routes.validate">[documentos]</a>
+<span class="nd">@main_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/validate&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Endpoint para validar si un texto puede ser transcrito.</span>
+<span class="sd">    </span>
+<span class="sd">    Espera JSON con formato: {&quot;text&quot;: &quot;texto a validar&quot;}</span>
+<span class="sd">    </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        JSON: Resultado de la validación</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">get_json</span><span class="p">()</span>
+    
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span> <span class="ow">or</span> <span class="s1">&#39;text&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span>
+            <span class="s1">&#39;valid&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;Formato de solicitud inválido&#39;</span>
+        <span class="p">}),</span> <span class="mi">400</span>
+    
+    <span class="n">text</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;text&#39;</span><span class="p">]</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">transcription_service</span><span class="o">.</span><span class="n">validate_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">200</span></div>
+
+
+
+<div class="viewcode-block" id="generate_signage">
+<a class="viewcode-back" href="../../../modules/controllers.html#src.controllers.routes.generate_signage">[documentos]</a>
+<span class="nd">@main_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s1">&#39;/api/generate-signage&#39;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_signage</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Endpoint para generar señalética Braille en formato PDF.</span>
+
+<span class="sd">    Request JSON:</span>
+
+<span class="sd">    .. code-block:: json</span>
+
+<span class="sd">        {</span>
+<span class="sd">            &quot;original_text&quot;: &quot;texto original&quot;,</span>
+<span class="sd">            &quot;braille_text&quot;: &quot;texto en braille&quot;</span>
+<span class="sd">        }</span>
+
+<span class="sd">    Returns:</span>
+
+<span class="sd">        PDF: Archivo PDF con la señalética</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">get_json</span><span class="p">()</span>
+    
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span> <span class="ow">or</span> <span class="s1">&#39;original_text&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">or</span> <span class="s1">&#39;braille_text&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span>
+            <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="s1">&#39;Se requieren los campos &quot;original_text&quot; y &quot;braille_text&quot;&#39;</span>
+        <span class="p">}),</span> <span class="mi">400</span>
+    
+    <span class="n">original_text</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;original_text&#39;</span><span class="p">]</span>
+    <span class="n">braille_text</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;braille_text&#39;</span><span class="p">]</span>
+    
+    <span class="n">result</span> <span class="o">=</span> <span class="n">transcription_service</span><span class="o">.</span><span class="n">generate_signage</span><span class="p">(</span><span class="n">original_text</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;success&#39;</span><span class="p">]:</span>
+        <span class="n">pdf_buffer</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;pdf_buffer&#39;</span><span class="p">]</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
+        
+        <span class="k">return</span> <span class="n">send_file</span><span class="p">(</span>
+            <span class="n">pdf_buffer</span><span class="p">,</span>
+            <span class="n">mimetype</span><span class="o">=</span><span class="s1">&#39;application/pdf&#39;</span><span class="p">,</span>
+            <span class="n">as_attachment</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">download_name</span><span class="o">=</span><span class="n">filename</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="mi">500</span></div>
+
+
+
+<div class="viewcode-block" id="not_found">
+<a class="viewcode-back" href="../../../modules/controllers.html#src.controllers.routes.not_found">[documentos]</a>
+<span class="nd">@main_bp</span><span class="o">.</span><span class="n">errorhandler</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">not_found</span><span class="p">(</span><span class="n">error</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Manejador de errores 404.</span>
+<span class="sd">    </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        JSON: Mensaje de error</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span>
+        <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="s1">&#39;Recurso no encontrado&#39;</span>
+    <span class="p">}),</span> <span class="mi">404</span></div>
+
+
+
+<div class="viewcode-block" id="internal_error">
+<a class="viewcode-back" href="../../../modules/controllers.html#src.controllers.routes.internal_error">[documentos]</a>
+<span class="nd">@main_bp</span><span class="o">.</span><span class="n">errorhandler</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">internal_error</span><span class="p">(</span><span class="n">error</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Manejador de errores 500.</span>
+<span class="sd">    </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        JSON: Mensaje de error</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span>
+        <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="s1">&#39;Error interno del servidor&#39;</span>
+    <span class="p">}),</span> <span class="mi">500</span></div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2025, Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+    <a href="https://github.com/DJoel07/Sistema-Transcripcion-Braille" class="github">
+        <img src="../../../_static/github-banner.svg" alt="Fork me on GitHub" class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

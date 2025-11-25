@@ -1,0 +1,49 @@
+.. Sistema-Transcripcion-Braille documentation master file, created by
+   sphinx-quickstart on Mon Nov 24 19:04:13 2025.
+   You can adapt this file completely to your liking, but it should at least
+   contain the root `toctree` directive.
+
+Sistema de Transcripción Braille
+=================================
+
+.. image:: https://img.shields.io/badge/Python-3.11%2B-blue
+   :alt: Python Version
+
+.. image:: https://img.shields.io/badge/License-MIT-green
+   :alt: License
+
+Sistema web desarrollado en Python/Flask para transcribir textos en español 
+a Braille y generar señalética imprimible de alta calidad.
+
+**Características principales:**
+
+- ✅ Transcripción completa del español a Braille
+- ✅ Soporte para vocales acentuadas y caracteres especiales
+- ✅ Generación de PDF de alta calidad
+- ✅ Interfaz web intuitiva y responsive
+- ✅ API REST para integración
+- ✅ Dockerizado y listo para producción
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Contenidos:
+   
+   installation
+   usage
+   modules
+   development
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Información adicional:
+   
+   about
+   license
+
+Índices y tablas
+================
+
+* :ref:`genindex`
+* :ref:`modindex`
+* :ref:`search`
+

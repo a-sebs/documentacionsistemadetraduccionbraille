@@ -1,0 +1,99 @@
+Controladores (Controllers)
+===========================
+
+.. automodule:: src.controllers.routes
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Descripción General
+-------------------
+
+El módulo de controladores contiene las rutas y endpoints de la aplicación Flask,
+siguiendo el patrón MVC (Model-View-Controller). Define los siguientes endpoints:
+
+- ``GET /`` - Página principal
+- ``POST /api/transcribe`` - Transcribir texto a Braille
+- ``POST /api/validate`` - Validar si un texto puede ser transcrito
+- ``POST /api/generate-signage`` - Generar PDF con señalética Braille
+
+Endpoints disponibles
+---------------------
+
+GET /
+^^^^^
+
+Renderiza la página principal de la aplicación.
+
+**Respuesta:** HTML de la interfaz de usuario
+
+POST /api/transcribe
+^^^^^^^^^^^^^^^^^^^^
+
+Endpoint para transcribir texto español a Braille.
+
+**Request:**
+
+.. code-block:: json
+
+   {
+     "text": "Hola Mundo"
+   }
+
+**Response (Éxito):**
+
+.. code-block:: json
+
+   {
+     "success": true,
+     "original_text": "Hola Mundo",
+     "braille_text": "⠓⠕⠇⠁ ⠍⠥⠝⠙⠕"
+   }
+
+**Response (Error):**
+
+.. code-block:: json
+
+   {
+     "success": false,
+     "error": "Texto vacío no permitido"
+   }
+
+POST /api/validate
+^^^^^^^^^^^^^^^^^^
+
+Endpoint para validar si un texto puede ser transcrito.
+
+**Request:**
+
+.. code-block:: json
+
+   {
+     "text": "Hola Mundo"
+   }
+
+**Response:**
+
+.. code-block:: json
+
+   {
+     "valid": true,
+     "message": "Texto válido",
+     "unsupported_characters": []
+   }
+
+POST /api/generate-signage
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Endpoint para generar señalética Braille en formato PDF.
+
+**Request:**
+
+.. code-block:: json
+
+   {
+     "original_text": "Hola Mundo",
+     "braille_text": "⠓⠕⠇⠁ ⠍⠥⠝⠙⠕"
+   }
+
+**Response:** Archivo PDF (descarga)

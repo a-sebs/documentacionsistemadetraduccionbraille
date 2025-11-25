@@ -1,0 +1,108 @@
+Guía de Instalación
+===================
+
+Requisitos Previos
+------------------
+
+- **Python:** 3.11 o superior
+- **pip:** Gestor de paquetes de Python
+- **Git:** Para clonar el repositorio (opcional)
+
+Instalación Local
+-----------------
+
+1. **Clonar el repositorio:**
+
+   .. code-block:: bash
+
+      git clone https://github.com/DJoel07/Sistema-Transcripcion-Braille.git
+      cd Sistema-Transcripcion-Braille
+
+2. **Crear entorno virtual:**
+
+   En **Windows (PowerShell):**
+
+   .. code-block:: powershell
+
+      python -m venv venv
+      .\venv\Scripts\Activate.ps1
+
+   En **Linux/macOS:**
+
+   .. code-block:: bash
+
+      python -m venv venv
+      source venv/bin/activate
+
+3. **Instalar dependencias:**
+
+   .. code-block:: bash
+
+      pip install -r requirements.txt
+
+4. **Ejecutar la aplicación:**
+
+   .. code-block:: bash
+
+      python app.py
+
+5. **Acceder a la aplicación:**
+
+   Abrir navegador en: ``http://localhost:5000``
+
+Instalación con Docker
+----------------------
+
+1. **Construir la imagen:**
+
+   .. code-block:: bash
+
+      docker build -t braille-transcriptor .
+
+2. **Ejecutar el contenedor:**
+
+   .. code-block:: bash
+
+      docker run -d -p 5000:5000 --name braille-app braille-transcriptor
+
+3. **Acceder a la aplicación:**
+
+   Abrir navegador en: ``http://localhost:5000``
+
+4. **Detener el contenedor:**
+
+   .. code-block:: bash
+
+      docker stop braille-app
+
+Solución de Problemas
+---------------------
+
+**Error: Python no encontrado**
+
+Asegúrate de tener Python instalado y agregado al PATH.
+
+.. code-block:: bash
+
+   python --version
+
+**Error: Módulo no encontrado**
+
+Verifica que el entorno virtual esté activado:
+
+.. code-block:: bash
+
+   # Windows
+   .\venv\Scripts\Activate.ps1
+   
+   # Linux/macOS
+   source venv/bin/activate
+
+**Error: Puerto 5000 en uso**
+
+Puedes cambiar el puerto modificando las variables de entorno:
+
+.. code-block:: bash
+
+   export FLASK_PORT=8000
+   python app.py

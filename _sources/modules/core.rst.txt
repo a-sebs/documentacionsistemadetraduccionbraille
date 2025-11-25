@@ -1,0 +1,96 @@
+Núcleo (Core)
+=============
+
+Este módulo contiene la lógica principal de la aplicación, incluyendo el motor
+de transcripción Braille y el generador de señalética PDF.
+
+Módulo: transcription_engine
+----------------------------
+
+.. automodule:: src.core.transcription_engine
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+**Descripción:**
+
+El motor de transcripción es el corazón de la aplicación. Implementa las reglas
+del sistema Braille Español para convertir texto en español a su representación
+en Braille Unicode.
+
+**Características:**
+
+- Soporte completo para alfabeto español (a-z, ñ, w)
+- Vocales acentuadas (á, é, í, ó, ú, ü)
+- Números (0-9) con signo de número Braille
+- Signos de puntuación básicos
+- Validación de caracteres soportados
+- Detección de caracteres no soportados
+
+**Ejemplo de uso:**
+
+.. code-block:: python
+
+   from src.core.transcription_engine import BrailleTranscriptionEngine
+
+   engine = BrailleTranscriptionEngine()
+   
+   # Transcribir texto
+   braille = engine.transcribe("Hola Mundo")
+   print(braille)  # ⠓⠕⠇⠁ ⠍⠥⠝⠙⠕
+   
+   # Validar carácter
+   if engine.is_character_supported('á'):
+       print("Carácter soportado")
+   
+   # Obtener caracteres no soportados
+   unsupported = engine.get_unsupported_characters("Hola @")
+   print(unsupported)  # ['@']
+
+Módulo: signage_generator
+-------------------------
+
+.. automodule:: src.core.signage_generator
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+**Descripción:**
+
+El generador de señalética crea documentos PDF de alta calidad con la representación
+visual del Braille, adecuados para impresión y señalización.
+
+**Características:**
+
+- Generación de PDF con ReportLab
+- Representación visual de celdas Braille (cuadratín)
+- Disposición de 6 puntos configurables
+- Información del texto original y transcripción
+- Leyenda explicativa del cuadratín Braille
+
+**Estructura del Cuadratín Braille:**
+
+::
+
+    1 • • 4
+    2 • • 5
+    3 • • 6
+
+**Ejemplo de uso:**
+
+.. code-block:: python
+
+   from src.core.signage_generator import BrailleSignageGenerator
+   from reportlab.lib.pagesizes import A4
+
+   generator = BrailleSignageGenerator(page_size=A4)
+   
+   # Generar PDF
+   pdf_buffer = generator.generate_pdf(
+       original_text="Hola Mundo",
+       braille_text="⠓⠕⠇⠁ ⠍⠥⠝⠙⠕"
+   )
+   
+   # Guardar a archivo
+   with open("signage.pdf", "wb") as f:
+       f.write(pdf_buffer.getvalue())

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Guía de Uso &#8212; Sistema de Transcripción Braille</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=44f98d37" />
+    <script src="_static/documentation_options.js?v=4936afed"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=f85f4cfb"></script>
+    <link rel="author" title="Sobre este documento" href="about.html" />
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Búsqueda" href="search.html" />
+    <link rel="next" title="Referencia de módulos" href="modules.html" />
+    <link rel="prev" title="Guía de Instalación" href="installation.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Sistema-Transcripcion-Braille</a></h1>
+
+
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=DJoel07&repo=Sistema-Transcripcion-Braille&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir a" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegación</h3>
+<p class="caption" role="heading"><span class="caption-text">Contenidos:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Guía de Instalación</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Guía de Uso</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#interfaz-principal">Interfaz Principal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#uso-basico">Uso Básico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ejemplos-de-transcripcion">Ejemplos de Transcripción</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitaciones-y-restricciones">Limitaciones y Restricciones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api-rest">API REST</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Referencia de módulos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Guía de Desarrollo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Información adicional:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">Acerca del Proyecto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">Licencia</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="installation.html" title="capítulo anterior">Guía de Instalación</a></li>
+      <li>Next: <a href="modules.html" title="próximo capítulo">Referencia de módulos</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="guia-de-uso">
+<h1>Guía de Uso<a class="headerlink" href="#guia-de-uso" title="Link to this heading">¶</a></h1>
+<section id="interfaz-principal">
+<h2>Interfaz Principal<a class="headerlink" href="#interfaz-principal" title="Link to this heading">¶</a></h2>
+<p>La aplicación web presenta una interfaz simple e intuitiva con los siguientes
+elementos:</p>
+<ul class="simple">
+<li><p><strong>Campo de entrada:</strong> Área de texto para escribir en español</p></li>
+<li><p><strong>Botón Transcribir:</strong> Convierte el texto a Braille</p></li>
+<li><p><strong>Resultado Braille:</strong> Muestra el texto transcrito</p></li>
+<li><p><strong>Generar PDF:</strong> Crea un documento imprimible</p></li>
+<li><p><strong>Copiar al portapapeles:</strong> Copia el Braille</p></li>
+</ul>
+</section>
+<section id="uso-basico">
+<h2>Uso Básico<a class="headerlink" href="#uso-basico" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p><strong>Escribir texto en español</strong></p>
+<p>Ingresa el texto que deseas transcribir en el campo de entrada. El sistema
+soporta:</p>
+<ul class="simple">
+<li><p>Letras (a-z, A-Z, ñ, w)</p></li>
+<li><p>Números (0-9)</p></li>
+<li><p>Acentos (á, é, í, ó, ú, ü)</p></li>
+<li><p>Signos de puntuación básicos (. , ; : ¿ ? ¡ !)</p></li>
+</ul>
+</li>
+<li><p><strong>Hacer clic en «Transcribir»</strong></p>
+<p>La aplicación procesará el texto y mostrará la transcripción en Braille.</p>
+</li>
+<li><p><strong>Generar PDF (Señalética)</strong></p>
+<p>Haz clic en «Generar PDF» para descargar un documento imprimible que contiene:</p>
+<ul class="simple">
+<li><p>El texto original</p></li>
+<li><p>La representación visual del Braille</p></li>
+<li><p>Una leyenda explicativa del cuadratín Braille</p></li>
+</ul>
+</li>
+<li><p><strong>Copiar Braille</strong></p>
+<p>Usa el botón «Copiar» para copiar la transcripción al portapapeles.</p>
+</li>
+</ol>
+</section>
+<section id="ejemplos-de-transcripcion">
+<h2>Ejemplos de Transcripción<a class="headerlink" href="#ejemplos-de-transcripcion" title="Link to this heading">¶</a></h2>
+<p><strong>Ejemplo 1: Texto simple</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Entrada</span><span class="p">:</span> <span class="s2">&quot;Hola&quot;</span>
+<span class="n">Salida</span><span class="p">:</span> <span class="s2">&quot;⠓⠕⠇⠁&quot;</span>
+</pre></div>
+</div>
+<p><strong>Ejemplo 2: Texto con números</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Entrada</span><span class="p">:</span> <span class="s2">&quot;Ejercicio 123&quot;</span>
+<span class="n">Salida</span><span class="p">:</span> <span class="s2">&quot;⠑⠚⠑⠗⠉⠊⠉⠊⠕ ⠼⠁⠃⠉&quot;</span>
+</pre></div>
+</div>
+<p><strong>Ejemplo 3: Texto con acentos</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Entrada</span><span class="p">:</span> <span class="s2">&quot;México&quot;</span>
+<span class="n">Salida</span><span class="p">:</span> <span class="s2">&quot;⠍⠑⠭⠊⠉⠕&quot;</span>
+</pre></div>
+</div>
+<p><strong>Ejemplo 4: Texto con puntuación</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Entrada</span><span class="p">:</span> <span class="s2">&quot;¿Hola, cómo estás?&quot;</span>
+<span class="n">Salida</span><span class="p">:</span> <span class="s2">&quot;⠦⠓⠕⠇⠁⠂ ⠉⠕⠍⠕ ⠑⠎⠞⠁⠎⠮&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="limitaciones-y-restricciones">
+<h2>Limitaciones y Restricciones<a class="headerlink" href="#limitaciones-y-restricciones" title="Link to this heading">¶</a></h2>
+<p><strong>Caracteres no soportados:</strong></p>
+<p>La aplicación no puede transcribir los siguientes caracteres:</p>
+<ul class="simple">
+<li><p>Caracteres especiales no comunes (&#64;, #, $, %, &amp;, etc.)</p></li>
+<li><p>Caracteres de otros idiomas (chino, árabe, etc.)</p></li>
+<li><p>Símbolos matemáticos (∑, √, ∫, etc.)</p></li>
+<li><p>Emojis</p></li>
+</ul>
+<p>Si intentas usar caracteres no soportados, la aplicación te mostrará un
+mensaje de error indicando cuáles son los caracteres problemáticos.</p>
+<p><strong>Límite de texto:</strong></p>
+<p>El sistema soporta hasta 16 MB de contenido por solicitud (límite de Flask).
+En la práctica, esto permite transcribir documentos muy largos sin problemas.</p>
+</section>
+<section id="api-rest">
+<h2>API REST<a class="headerlink" href="#api-rest" title="Link to this heading">¶</a></h2>
+<p>Para desarrolladores, la aplicación expone una API REST con los siguientes
+endpoints:</p>
+<p><strong>POST /api/transcribe</strong></p>
+<p>Transcribe texto a Braille.</p>
+<p>Request:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola Mundo&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Response:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;success&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;original_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola Mundo&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;braille_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;⠓⠕⠇⠁ ⠍⠥⠝⠙⠕&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>POST /api/validate</strong></p>
+<p>Valida si un texto puede ser transcrito.</p>
+<p>Request:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola @&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Response:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;valid&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Texto contiene caracteres no soportados&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;unsupported_characters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;@&quot;</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>POST /api/generate-signage</strong></p>
+<p>Genera PDF con señalética Braille.</p>
+<p>Request:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;original_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;braille_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;⠓⠕⠇⠁&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Response: Archivo PDF (descarga binaria)</p>
+<p>Ejemplo con cURL:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:5000/api/transcribe<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;text&quot;: &quot;Hola&quot;}&#39;</span>
+</pre></div>
+</div>
+<p>Ejemplo con Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="c1"># Transcribir</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">&#39;http://localhost:5000/api/transcribe&#39;</span><span class="p">,</span>
+    <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Hola&quot;</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+
+<span class="c1"># Generar PDF</span>
+<span class="n">pdf_response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">&#39;http://localhost:5000/api/generate-signage&#39;</span><span class="p">,</span>
+    <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;original_text&quot;</span><span class="p">:</span> <span class="s2">&quot;Hola&quot;</span><span class="p">,</span> <span class="s2">&quot;braille_text&quot;</span><span class="p">:</span> <span class="s2">&quot;⠓⠕⠇⠁&quot;</span><span class="p">})</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;signage.pdf&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">pdf_response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2025, Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/usage.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+    <a href="https://github.com/DJoel07/Sistema-Transcripcion-Braille" class="github">
+        <img src="_static/github-banner.svg" alt="Fork me on GitHub" class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

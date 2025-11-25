@@ -1,0 +1,48 @@
+Licencia
+========
+
+Licencia MIT
+------------
+
+Copyright (c) 2025 Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel
+
+Se concede permiso, de forma gratuita, a cualquier persona que obtenga una copia
+de este software y los archivos de documentación asociados (el "Software"), para
+tratar el Software sin restricción, incluidos, entre otros, los derechos de usar,
+copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias
+del Software, y permitir a las personas a quienes se suministra el Software que
+lo hagan, sujeto a las siguientes condiciones:
+
+El aviso de copyright anterior y este aviso de permiso se incluirán en todas las
+copias o partes sustanciales del Software.
+
+EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
+IMPLÍCITA, INCLUYENDO PERO NO LIMITADO A LAS GARANTÍAS DE COMERCIABILIDAD,
+APTITUD PARA UN PROPÓSITO PARTICULAR Y NO INFRACCIÓN. EN NINGÚN CASO LOS AUTORES
+O TITULARES DEL COPYRIGHT SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑO U OTRA
+RESPONSABILIDAD, YA SEA EN UNA ACCIÓN DE CONTRATO, AGRAVIO O DE OTRA MANERA,
+QUE SURJA DE, O EN CONEXIÓN CON EL SOFTWARE O EL USO U OTRO TIPO DE ACCIONES EN
+EL SOFTWARE.
+
+Nota sobre la licencia
+----------------------
+
+Este proyecto fue desarrollado como trabajo académico bajo la materia 
+"Construcción de Software". Se publica bajo licencia MIT para facilitar 
+su uso académico y educativo.
+
+Si utilizas este proyecto en tu investigación, educación o trabajo profesional,
+se aprecia una referencia o mención del mismo en tu documentación.
+
+Componentes de terceros
+------------------------
+
+Este proyecto utiliza las siguientes bibliotecas y componentes de terceros:
+
+- **Flask** - BSD 3-Clause License
+- **ReportLab** - BSD License
+- **Sphinx** - BSD License
+- **jQuery** (si se usa) - MIT License
+
+Consulta los archivos de licencia de cada paquete en su respectivo repositorio
+o documentación oficial.

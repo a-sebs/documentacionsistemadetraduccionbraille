@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Datos (Data) &#8212; Sistema de Transcripción Braille</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=44f98d37" />
+    <script src="../_static/documentation_options.js?v=4936afed"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=f85f4cfb"></script>
+    <link rel="author" title="Sobre este documento" href="../about.html" />
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Guía de Desarrollo" href="../development.html" />
+    <link rel="prev" title="Servicios" href="services.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Sistema-Transcripcion-Braille</a></h1>
+
+
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=DJoel07&repo=Sistema-Transcripcion-Braille&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir a" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegación</h3>
+<p class="caption" role="heading"><span class="caption-text">Contenidos:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Guía de Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../modules.html">Referencia de módulos</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="controllers.html">Controladores (Controllers)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core.html">Núcleo (Core)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Servicios</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Datos (Data)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Guía de Desarrollo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Información adicional:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">Acerca del Proyecto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">Licencia</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../modules.html">Referencia de módulos</a><ul>
+      <li>Previous: <a href="services.html" title="capítulo anterior">Servicios</a></li>
+      <li>Next: <a href="../development.html" title="próximo capítulo">Guía de Desarrollo</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-src.data.braille_mappings">
+<span id="datos-data"></span><h1>Datos (Data)<a class="headerlink" href="#module-src.data.braille_mappings" title="Link to this heading">¶</a></h1>
+<p>Módulo de Mapeos Braille</p>
+<p>Este módulo contiene todos los mapeos necesarios para la transcripción
+de texto español a Braille, incluyendo el alfabeto, números, acentuadas y signos.</p>
+<dl class="simple">
+<dt>Estructura del Cuadratín (6 puntos):</dt><dd><p>1 • • 4
+2 • • 5
+3 • • 6</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.data.braille_mappings.BrailleMappings">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.data.braille_mappings.</span></span><span class="sig-name descname"><span class="pre">BrailleMappings</span></span><a class="reference internal" href="../_modules/src/data/braille_mappings.html#BrailleMappings"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.data.braille_mappings.BrailleMappings" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(en Python versión 3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Clase que centraliza todos los mapeos del sistema Braille.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.data.braille_mappings.BrailleMappings.NUMBER_SIGN">
+<span class="sig-name descname"><span class="pre">NUMBER_SIGN</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'⠼'</span></em><a class="headerlink" href="#src.data.braille_mappings.BrailleMappings.NUMBER_SIGN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.data.braille_mappings.BrailleMappings.get_alphabet_mapping">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_alphabet_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(en Python versión 3.14)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/data/braille_mappings.html#BrailleMappings.get_alphabet_mapping"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.data.braille_mappings.BrailleMappings.get_alphabet_mapping" title="Link to this definition">¶</a></dt>
+<dd><p>Obtiene el mapeo completo del alfabeto español a Braille.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Diccionario con el mapeo de letras a Braille</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.data.braille_mappings.BrailleMappings.get_number_mapping">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_number_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(en Python versión 3.14)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/data/braille_mappings.html#BrailleMappings.get_number_mapping"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.data.braille_mappings.BrailleMappings.get_number_mapping" title="Link to this definition">¶</a></dt>
+<dd><p>Obtiene el mapeo de números a Braille.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Diccionario con el mapeo de números a Braille</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.data.braille_mappings.BrailleMappings.get_punctuation_mapping">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_punctuation_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(en Python versión 3.14)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/data/braille_mappings.html#BrailleMappings.get_punctuation_mapping"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.data.braille_mappings.BrailleMappings.get_punctuation_mapping" title="Link to this definition">¶</a></dt>
+<dd><p>Obtiene el mapeo de signos de puntuación a Braille.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Diccionario con el mapeo de signos a Braille</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.data.braille_mappings.BrailleMappings.get_complete_mapping">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_complete_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(en Python versión 3.14)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/data/braille_mappings.html#BrailleMappings.get_complete_mapping"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.data.braille_mappings.BrailleMappings.get_complete_mapping" title="Link to this definition">¶</a></dt>
+<dd><p>Obtiene el mapeo completo de todos los caracteres soportados.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Diccionario con todos los mapeos</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p><strong>Descripción:</strong></p>
+<p>Este módulo contiene los mapeos de caracteres español a Braille Unicode,
+incluyendo alfabeto, números, signos de puntuación y caracteres especiales.</p>
+<p><strong>Contenido:</strong></p>
+<ul class="simple">
+<li><p>Mapeo de alfabeto (a-z, ñ, w)</p></li>
+<li><p>Mapeo de vocales acentuadas (á, é, í, ó, ú, ü)</p></li>
+<li><p>Mapeo de números (0-9)</p></li>
+<li><p>Mapeo de puntuación</p></li>
+<li><p>Caracteres especiales (signo de número, etc.)</p></li>
+</ul>
+<p><strong>Formato de Braille Unicode:</strong></p>
+<p>Los caracteres Braille se representan usando el rango Unicode U+2800 - U+28FF
+(Braille Patterns). Cada carácter representa una celda Braille de 6 puntos.</p>
+<p><strong>Ejemplo:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> → <code class="docutils literal notranslate"><span class="pre">⠁</span></code> (U+2801)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">h</span></code> → <code class="docutils literal notranslate"><span class="pre">⠓</span></code> (U+2813)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code> → <code class="docutils literal notranslate"><span class="pre">⠼⠚</span></code> (signo de número + patrón para 0)</p></li>
+</ul>
+<p><strong>Métodos de acceso:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.data.braille_mappings</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrailleMappings</span>
+
+<span class="c1"># Obtener mapeo de alfabeto</span>
+<span class="n">alphabet</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_alphabet_mapping</span><span class="p">()</span>
+
+<span class="c1"># Obtener mapeo de números</span>
+<span class="n">numbers</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_number_mapping</span><span class="p">()</span>
+
+<span class="c1"># Obtener mapeo de puntuación</span>
+<span class="n">punctuation</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_punctuation_mapping</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2025, Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/modules/data.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+    <a href="https://github.com/DJoel07/Sistema-Transcripcion-Braille" class="github">
+        <img src="../_static/github-banner.svg" alt="Fork me on GitHub" class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

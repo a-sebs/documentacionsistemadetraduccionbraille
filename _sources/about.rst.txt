@@ -1,0 +1,142 @@
+Acerca del Proyecto
+===================
+
+Propósito
+---------
+
+El Sistema de Transcripción Braille es una herramienta educativa diseñada para
+facilitar la conversión de texto en español a su representación en Braille Unicode.
+El proyecto busca contribuir a la accesibilidad y la inclusión de personas con
+discapacidad visual.
+
+**Aplicaciones:**
+
+- Generación de materiales educativos accesibles
+- Señalética en instituciones públicas y privadas
+- Herramientas de apoyo para programas de educación especial
+- Investigación en accesibilidad y tecnología asistiva
+
+Equipo de Desarrollo
+--------------------
+
+El proyecto fue desarrollado colaborativamente por:
+
+- **Alban Dorian**
+- **Aragón Cristian**
+- **Chugá Roberth**
+- **Pastaz Angel**
+
+Bajo la coordinación de la materia **Construcción de Software**.
+
+Tecnologías Utilizadas
+----------------------
+
+**Backend:**
+
+- **Python 3.11+** - Lenguaje de programación principal
+- **Flask 3.0** - Framework web ligero
+- **ReportLab 4.0** - Generación de documentos PDF
+- **Sphinx** - Documentación automática
+
+**Frontend:**
+
+- **HTML5** - Estructura del sitio
+- **CSS3** - Estilos y diseño responsive
+- **JavaScript (Vanilla)** - Interactividad del cliente
+
+**DevOps:**
+
+- **Docker** - Containerización de la aplicación
+- **Git** - Control de versiones
+- **GitHub** - Repositorio remoto
+
+Sistema Braille Español
+-----------------------
+
+Este proyecto implementa las reglas del sistema Braille español, que incluye:
+
+**Alfabeto:**
+
+- Letras de la a a la z
+- Letra ñ (característica del español)
+- Letra w (para palabras extranjeras)
+- Mayúsculas (representadas igual que minúsculas en este sistema)
+
+**Vocales acentuadas:**
+
+- á, é, í, ó, ú, ü
+- Se transcriben igual que sus versiones sin acento
+
+**Números:**
+
+- 0 al 9, precedidos por un signo de número especial (⠼)
+
+**Puntuación:**
+
+- Punto (.), coma (,), punto y coma (;), dos puntos (:)
+- Signos de apertura y cierre (¿?, ¡!)
+- Paréntesis ( ), guion (-)
+
+**Estructura Braille:**
+
+El Braille se compone de celdas de 6 puntos dispuestos en dos columnas:
+
+::
+
+    Columna 1  Columna 2
+    1 • • 4
+    2 • • 5
+    3 • • 6
+
+Cada combinación de puntos representa un carácter diferente.
+
+Motivación
+----------
+
+El acceso a la información es un derecho fundamental. Las personas con 
+discapacidad visual enfrentan barreras significativas para acceder a 
+materiales educativos y públicos. El Braille sigue siendo una herramienta 
+esencial para la educación y la independencia de las personas ciegas y con 
+discapacidad visual.
+
+Este proyecto busca:
+
+1. **Democratizar la generación de materiales Braille**
+2. **Proporcionar una herramienta de código abierto y accesible**
+3. **Reducir costos de transcripción manual**
+4. **Facilitar la creación de señalética accesible**
+
+Limitaciones Conocidas
+----------------------
+
+- La transcripción es literal (no se manejan abreviaciones avanzadas del Braille)
+- Se soportan solo caracteres del español
+- No se incluyen símbolos matemáticos especiales
+- La puntuación se limita a los caracteres más comunes
+
+Futuras Mejoras
+---------------
+
+- Soporte para más idiomas (portugués, francés, inglés)
+- Diccionario de abreviaciones Braille avanzadas
+- Símbolos matemáticos y científicos
+- Interfaz de administración para gestión de contenidos
+- API pública para terceros
+- Aplicación móvil
+
+Contribuciones
+--------------
+
+El proyecto está abierto a contribuciones. Si deseas contribuir:
+
+1. Fork el repositorio
+2. Crea una rama con tu feature (``feature/mi-funcionalidad``)
+3. Commit tus cambios (``git commit -am 'Add mi-funcionalidad'``)
+4. Push a la rama (``git push origin feature/mi-funcionalidad``)
+5. Abre un Pull Request
+
+Contacto
+--------
+
+Para preguntas, sugerencias o reportar bugs, por favor abre un issue en el
+repositorio de GitHub: https://github.com/DJoel07/Sistema-Transcripcion-Braille/issues

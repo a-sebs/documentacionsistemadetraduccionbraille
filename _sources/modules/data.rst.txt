@@ -1,0 +1,46 @@
+Datos (Data)
+============
+
+.. automodule:: src.data.braille_mappings
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+**Descripción:**
+
+Este módulo contiene los mapeos de caracteres español a Braille Unicode,
+incluyendo alfabeto, números, signos de puntuación y caracteres especiales.
+
+**Contenido:**
+
+- Mapeo de alfabeto (a-z, ñ, w)
+- Mapeo de vocales acentuadas (á, é, í, ó, ú, ü)
+- Mapeo de números (0-9)
+- Mapeo de puntuación
+- Caracteres especiales (signo de número, etc.)
+
+**Formato de Braille Unicode:**
+
+Los caracteres Braille se representan usando el rango Unicode U+2800 - U+28FF
+(Braille Patterns). Cada carácter representa una celda Braille de 6 puntos.
+
+**Ejemplo:**
+
+- ``a`` → ``⠁`` (U+2801)
+- ``h`` → ``⠓`` (U+2813)
+- ``0`` → ``⠼⠚`` (signo de número + patrón para 0)
+
+**Métodos de acceso:**
+
+.. code-block:: python
+
+   from src.data.braille_mappings import BrailleMappings
+   
+   # Obtener mapeo de alfabeto
+   alphabet = BrailleMappings.get_alphabet_mapping()
+   
+   # Obtener mapeo de números
+   numbers = BrailleMappings.get_number_mapping()
+   
+   # Obtener mapeo de puntuación
+   punctuation = BrailleMappings.get_punctuation_mapping()

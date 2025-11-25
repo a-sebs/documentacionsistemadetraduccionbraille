@@ -1,0 +1,185 @@
+Guía de Uso
+===========
+
+Interfaz Principal
+------------------
+
+La aplicación web presenta una interfaz simple e intuitiva con los siguientes
+elementos:
+
+- **Campo de entrada:** Área de texto para escribir en español
+- **Botón Transcribir:** Convierte el texto a Braille
+- **Resultado Braille:** Muestra el texto transcrito
+- **Generar PDF:** Crea un documento imprimible
+- **Copiar al portapapeles:** Copia el Braille
+
+Uso Básico
+----------
+
+1. **Escribir texto en español**
+
+   Ingresa el texto que deseas transcribir en el campo de entrada. El sistema
+   soporta:
+
+   - Letras (a-z, A-Z, ñ, w)
+   - Números (0-9)
+   - Acentos (á, é, í, ó, ú, ü)
+   - Signos de puntuación básicos (. , ; : ¿ ? ¡ !)
+
+2. **Hacer clic en "Transcribir"**
+
+   La aplicación procesará el texto y mostrará la transcripción en Braille.
+
+3. **Generar PDF (Señalética)**
+
+   Haz clic en "Generar PDF" para descargar un documento imprimible que contiene:
+
+   - El texto original
+   - La representación visual del Braille
+   - Una leyenda explicativa del cuadratín Braille
+
+4. **Copiar Braille**
+
+   Usa el botón "Copiar" para copiar la transcripción al portapapeles.
+
+Ejemplos de Transcripción
+--------------------------
+
+**Ejemplo 1: Texto simple**
+
+::
+
+   Entrada: "Hola"
+   Salida: "⠓⠕⠇⠁"
+
+**Ejemplo 2: Texto con números**
+
+::
+
+   Entrada: "Ejercicio 123"
+   Salida: "⠑⠚⠑⠗⠉⠊⠉⠊⠕ ⠼⠁⠃⠉"
+
+**Ejemplo 3: Texto con acentos**
+
+::
+
+   Entrada: "México"
+   Salida: "⠍⠑⠭⠊⠉⠕"
+
+**Ejemplo 4: Texto con puntuación**
+
+::
+
+   Entrada: "¿Hola, cómo estás?"
+   Salida: "⠦⠓⠕⠇⠁⠂ ⠉⠕⠍⠕ ⠑⠎⠞⠁⠎⠮"
+
+Limitaciones y Restricciones
+----------------------------
+
+**Caracteres no soportados:**
+
+La aplicación no puede transcribir los siguientes caracteres:
+
+- Caracteres especiales no comunes (@, #, $, %, &, etc.)
+- Caracteres de otros idiomas (chino, árabe, etc.)
+- Símbolos matemáticos (∑, √, ∫, etc.)
+- Emojis
+
+Si intentas usar caracteres no soportados, la aplicación te mostrará un
+mensaje de error indicando cuáles son los caracteres problemáticos.
+
+**Límite de texto:**
+
+El sistema soporta hasta 16 MB de contenido por solicitud (límite de Flask).
+En la práctica, esto permite transcribir documentos muy largos sin problemas.
+
+API REST
+--------
+
+Para desarrolladores, la aplicación expone una API REST con los siguientes
+endpoints:
+
+**POST /api/transcribe**
+
+Transcribe texto a Braille.
+
+Request:
+
+.. code-block:: json
+
+   {
+     "text": "Hola Mundo"
+   }
+
+Response:
+
+.. code-block:: json
+
+   {
+     "success": true,
+     "original_text": "Hola Mundo",
+     "braille_text": "⠓⠕⠇⠁ ⠍⠥⠝⠙⠕"
+   }
+
+**POST /api/validate**
+
+Valida si un texto puede ser transcrito.
+
+Request:
+
+.. code-block:: json
+
+   {
+     "text": "Hola @"
+   }
+
+Response:
+
+.. code-block:: json
+
+   {
+     "valid": false,
+     "message": "Texto contiene caracteres no soportados",
+     "unsupported_characters": ["@"]
+   }
+
+**POST /api/generate-signage**
+
+Genera PDF con señalética Braille.
+
+Request:
+
+.. code-block:: json
+
+   {
+     "original_text": "Hola",
+     "braille_text": "⠓⠕⠇⠁"
+   }
+
+Response: Archivo PDF (descarga binaria)
+
+Ejemplo con cURL:
+
+.. code-block:: bash
+
+   curl -X POST http://localhost:5000/api/transcribe \
+     -H "Content-Type: application/json" \
+     -d '{"text": "Hola"}'
+
+Ejemplo con Python:
+
+.. code-block:: python
+
+   import requests
+
+   # Transcribir
+   response = requests.post('http://localhost:5000/api/transcribe', 
+       json={"text": "Hola"})
+   print(response.json())
+
+   # Generar PDF
+   pdf_response = requests.post('http://localhost:5000/api/generate-signage',
+       json={"original_text": "Hola", "braille_text": "⠓⠕⠇⠁"})
+   
+   with open('signage.pdf', 'wb') as f:
+       f.write(pdf_response.content)

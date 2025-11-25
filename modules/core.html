@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Núcleo (Core) &#8212; Sistema de Transcripción Braille</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=44f98d37" />
+    <script src="../_static/documentation_options.js?v=4936afed"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=f85f4cfb"></script>
+    <link rel="author" title="Sobre este documento" href="../about.html" />
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Servicios" href="services.html" />
+    <link rel="prev" title="Controladores (Controllers)" href="controllers.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Sistema-Transcripcion-Braille</a></h1>
+
+
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=DJoel07&repo=Sistema-Transcripcion-Braille&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir a" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegación</h3>
+<p class="caption" role="heading"><span class="caption-text">Contenidos:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Guía de Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../modules.html">Referencia de módulos</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="controllers.html">Controladores (Controllers)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Núcleo (Core)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Servicios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Datos (Data)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Guía de Desarrollo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Información adicional:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">Acerca del Proyecto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">Licencia</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../modules.html">Referencia de módulos</a><ul>
+      <li>Previous: <a href="controllers.html" title="capítulo anterior">Controladores (Controllers)</a></li>
+      <li>Next: <a href="services.html" title="próximo capítulo">Servicios</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="nucleo-core">
+<h1>Núcleo (Core)<a class="headerlink" href="#nucleo-core" title="Link to this heading">¶</a></h1>
+<p>Este módulo contiene la lógica principal de la aplicación, incluyendo el motor
+de transcripción Braille y el generador de señalética PDF.</p>
+<section id="module-src.core.transcription_engine">
+<span id="modulo-transcription-engine"></span><h2>Módulo: transcription_engine<a class="headerlink" href="#module-src.core.transcription_engine" title="Link to this heading">¶</a></h2>
+<p>Motor de Transcripción Braille</p>
+<p>Este módulo contiene la lógica principal para transcribir texto español a Braille,
+siguiendo las reglas del sistema Braille Español.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.core.transcription_engine.</span></span><span class="sig-name descname"><span class="pre">BrailleTranscriptionEngine</span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(en Python versión 3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Motor principal de transcripción de texto español a Braille.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.__init__"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Inicializa el motor de transcripción con los mapeos necesarios.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.transcribe">
+<span class="sig-name descname"><span class="pre">transcribe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.transcribe"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.transcribe" title="Link to this definition">¶</a></dt>
+<dd><p>Transcribe un texto completo de español a Braille.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto en español a transcribir</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Texto transcrito a Braille</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a></p>
+</dd>
+<dt class="field-even">Muestra<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(en Python versión 3.14)"><strong>ValueError</strong></a> – Si el texto contiene caracteres no soportados</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.is_character_supported">
+<span class="sig-name descname"><span class="pre">is_character_supported</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">char</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(en Python versión 3.14)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.is_character_supported"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.is_character_supported" title="Link to this definition">¶</a></dt>
+<dd><p>Verifica si un carácter es soportado por el sistema.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>char</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Carácter a verificar</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>True si el carácter es soportado, False en caso contrario</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(en Python versión 3.14)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_characters">
+<span class="sig-name descname"><span class="pre">get_unsupported_characters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(en Python versión 3.14)"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.get_unsupported_characters"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_characters" title="Link to this definition">¶</a></dt>
+<dd><p>Identifica caracteres no soportados en un texto.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto a analizar</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lista de caracteres no soportados (sin duplicados)</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p><strong>Descripción:</strong></p>
+<p>El motor de transcripción es el corazón de la aplicación. Implementa las reglas
+del sistema Braille Español para convertir texto en español a su representación
+en Braille Unicode.</p>
+<p><strong>Características:</strong></p>
+<ul class="simple">
+<li><p>Soporte completo para alfabeto español (a-z, ñ, w)</p></li>
+<li><p>Vocales acentuadas (á, é, í, ó, ú, ü)</p></li>
+<li><p>Números (0-9) con signo de número Braille</p></li>
+<li><p>Signos de puntuación básicos</p></li>
+<li><p>Validación de caracteres soportados</p></li>
+<li><p>Detección de caracteres no soportados</p></li>
+</ul>
+<p><strong>Ejemplo de uso:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.core.transcription_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrailleTranscriptionEngine</span>
+
+<span class="n">engine</span> <span class="o">=</span> <span class="n">BrailleTranscriptionEngine</span><span class="p">()</span>
+
+<span class="c1"># Transcribir texto</span>
+<span class="n">braille</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="s2">&quot;Hola Mundo&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">braille</span><span class="p">)</span>  <span class="c1"># ⠓⠕⠇⠁ ⠍⠥⠝⠙⠕</span>
+
+<span class="c1"># Validar carácter</span>
+<span class="k">if</span> <span class="n">engine</span><span class="o">.</span><span class="n">is_character_supported</span><span class="p">(</span><span class="s1">&#39;á&#39;</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Carácter soportado&quot;</span><span class="p">)</span>
+
+<span class="c1"># Obtener caracteres no soportados</span>
+<span class="n">unsupported</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">get_unsupported_characters</span><span class="p">(</span><span class="s2">&quot;Hola @&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">unsupported</span><span class="p">)</span>  <span class="c1"># [&#39;@&#39;]</span>
+</pre></div>
+</div>
+</section>
+<section id="module-src.core.signage_generator">
+<span id="modulo-signage-generator"></span><h2>Módulo: signage_generator<a class="headerlink" href="#module-src.core.signage_generator" title="Link to this heading">¶</a></h2>
+<p>Generador de Señalética Braille</p>
+<p>Este módulo genera documentos PDF de alta calidad con representaciones
+visuales del Braille para impresión de señalética.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.core.signage_generator.</span></span><span class="sig-name descname"><span class="pre">BrailleSignageGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">page_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Tuple" title="(en Python versión 3.14)"><span class="pre">Tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(en Python versión 3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(en Python versión 3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(595.2755905511812,</span> <span class="pre">841.8897637795277)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/core/signage_generator.html#BrailleSignageGenerator"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(en Python versión 3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Genera documentos PDF con señalética Braille.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.BRAILLE_DOT_RADIUS">
+<span class="sig-name descname"><span class="pre">BRAILLE_DOT_RADIUS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.BRAILLE_DOT_RADIUS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.BRAILLE_DOT_SPACING_H">
+<span class="sig-name descname"><span class="pre">BRAILLE_DOT_SPACING_H</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.5</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.BRAILLE_DOT_SPACING_H" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.BRAILLE_DOT_SPACING_V">
+<span class="sig-name descname"><span class="pre">BRAILLE_DOT_SPACING_V</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.5</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.BRAILLE_DOT_SPACING_V" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.BRAILLE_CELL_WIDTH">
+<span class="sig-name descname"><span class="pre">BRAILLE_CELL_WIDTH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7.0</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.BRAILLE_CELL_WIDTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.BRAILLE_CELL_HEIGHT">
+<span class="sig-name descname"><span class="pre">BRAILLE_CELL_HEIGHT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10.0</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.BRAILLE_CELL_HEIGHT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.MARGIN_TOP">
+<span class="sig-name descname"><span class="pre">MARGIN_TOP</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">50</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.MARGIN_TOP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.MARGIN_LEFT">
+<span class="sig-name descname"><span class="pre">MARGIN_LEFT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">30</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.MARGIN_LEFT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.LINE_SPACING">
+<span class="sig-name descname"><span class="pre">LINE_SPACING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.LINE_SPACING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.TEXT_BRAILLE_SPACING">
+<span class="sig-name descname"><span class="pre">TEXT_BRAILLE_SPACING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.TEXT_BRAILLE_SPACING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">page_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Tuple" title="(en Python versión 3.14)"><span class="pre">Tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(en Python versión 3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(en Python versión 3.14)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(595.2755905511812,</span> <span class="pre">841.8897637795277)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/core/signage_generator.html#BrailleSignageGenerator.__init__"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Inicializa el generador de señalética.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>page_size</strong> – Tamaño de página (por defecto A4)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.generate_pdf">
+<span class="sig-name descname"><span class="pre">generate_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">original_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">braille_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/io.html#io.BytesIO" title="(en Python versión 3.14)"><span class="pre">BytesIO</span></a></span></span><a class="reference internal" href="../_modules/src/core/signage_generator.html#BrailleSignageGenerator.generate_pdf"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.generate_pdf" title="Link to this definition">¶</a></dt>
+<dd><p>Genera un documento PDF con el texto original y su transcripción Braille.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>original_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto original en español</p></li>
+<li><p><strong>braille_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto transcrito a Braille</p></li>
+</ul>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Buffer con el contenido del PDF</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>BytesIO</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p><strong>Descripción:</strong></p>
+<p>El generador de señalética crea documentos PDF de alta calidad con la representación
+visual del Braille, adecuados para impresión y señalización.</p>
+<p><strong>Características:</strong></p>
+<ul class="simple">
+<li><p>Generación de PDF con ReportLab</p></li>
+<li><p>Representación visual de celdas Braille (cuadratín)</p></li>
+<li><p>Disposición de 6 puntos configurables</p></li>
+<li><p>Información del texto original y transcripción</p></li>
+<li><p>Leyenda explicativa del cuadratín Braille</p></li>
+</ul>
+<p><strong>Estructura del Cuadratín Braille:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>1 • • 4
+2 • • 5
+3 • • 6
+</pre></div>
+</div>
+<p><strong>Ejemplo de uso:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.core.signage_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrailleSignageGenerator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">reportlab.lib.pagesizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">A4</span>
+
+<span class="n">generator</span> <span class="o">=</span> <span class="n">BrailleSignageGenerator</span><span class="p">(</span><span class="n">page_size</span><span class="o">=</span><span class="n">A4</span><span class="p">)</span>
+
+<span class="c1"># Generar PDF</span>
+<span class="n">pdf_buffer</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_pdf</span><span class="p">(</span>
+    <span class="n">original_text</span><span class="o">=</span><span class="s2">&quot;Hola Mundo&quot;</span><span class="p">,</span>
+    <span class="n">braille_text</span><span class="o">=</span><span class="s2">&quot;⠓⠕⠇⠁ ⠍⠥⠝⠙⠕&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># Guardar a archivo</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;signage.pdf&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">pdf_buffer</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2025, Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/modules/core.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+    <a href="https://github.com/DJoel07/Sistema-Transcripcion-Braille" class="github">
+        <img src="../_static/github-banner.svg" alt="Fork me on GitHub" class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

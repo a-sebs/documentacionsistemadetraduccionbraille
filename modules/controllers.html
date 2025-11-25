@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Controladores (Controllers) &#8212; Sistema de Transcripción Braille</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=44f98d37" />
+    <script src="../_static/documentation_options.js?v=4936afed"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=f85f4cfb"></script>
+    <link rel="author" title="Sobre este documento" href="../about.html" />
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Núcleo (Core)" href="core.html" />
+    <link rel="prev" title="Referencia de módulos" href="../modules.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Sistema-Transcripcion-Braille</a></h1>
+
+
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=DJoel07&repo=Sistema-Transcripcion-Braille&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir a" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegación</h3>
+<p class="caption" role="heading"><span class="caption-text">Contenidos:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Guía de Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../modules.html">Referencia de módulos</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Controladores (Controllers)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core.html">Núcleo (Core)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Servicios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Datos (Data)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Guía de Desarrollo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Información adicional:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">Acerca del Proyecto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">Licencia</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../modules.html">Referencia de módulos</a><ul>
+      <li>Previous: <a href="../modules.html" title="capítulo anterior">Referencia de módulos</a></li>
+      <li>Next: <a href="core.html" title="próximo capítulo">Núcleo (Core)</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-src.controllers.routes">
+<span id="controladores-controllers"></span><h1>Controladores (Controllers)<a class="headerlink" href="#module-src.controllers.routes" title="Link to this heading">¶</a></h1>
+<p>Controlador de Rutas Web</p>
+<p>Este módulo define las rutas y controladores de la aplicación Flask,
+siguiendo el patrón MVC (Model-View-Controller).</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.controllers.routes.index">
+<span class="sig-prename descclassname"><span class="pre">src.controllers.routes.</span></span><span class="sig-name descname"><span class="pre">index</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/controllers/routes.html#index"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.controllers.routes.index" title="Link to this definition">¶</a></dt>
+<dd><p>Renderiza la página principal de la aplicación.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>HTML de la página principal</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.controllers.routes.transcribe">
+<span class="sig-prename descclassname"><span class="pre">src.controllers.routes.</span></span><span class="sig-name descname"><span class="pre">transcribe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/controllers/routes.html#transcribe"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.controllers.routes.transcribe" title="Link to this definition">¶</a></dt>
+<dd><p>Endpoint para transcribir texto a Braille.</p>
+<p>Espera JSON con formato: {«text»: «texto a transcribir»}</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Resultado de la transcripción</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.controllers.routes.validate">
+<span class="sig-prename descclassname"><span class="pre">src.controllers.routes.</span></span><span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/controllers/routes.html#validate"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.controllers.routes.validate" title="Link to this definition">¶</a></dt>
+<dd><p>Endpoint para validar si un texto puede ser transcrito.</p>
+<p>Espera JSON con formato: {«text»: «texto a validar»}</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Resultado de la validación</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.controllers.routes.generate_signage">
+<span class="sig-prename descclassname"><span class="pre">src.controllers.routes.</span></span><span class="sig-name descname"><span class="pre">generate_signage</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/controllers/routes.html#generate_signage"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.controllers.routes.generate_signage" title="Link to this definition">¶</a></dt>
+<dd><p>Endpoint para generar señalética Braille en formato PDF.</p>
+<p>Request JSON:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;original_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texto original&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;braille_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;texto en braille&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Archivo PDF con la señalética</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>PDF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.controllers.routes.not_found">
+<span class="sig-prename descclassname"><span class="pre">src.controllers.routes.</span></span><span class="sig-name descname"><span class="pre">not_found</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/controllers/routes.html#not_found"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.controllers.routes.not_found" title="Link to this definition">¶</a></dt>
+<dd><p>Manejador de errores 404.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mensaje de error</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.controllers.routes.internal_error">
+<span class="sig-prename descclassname"><span class="pre">src.controllers.routes.</span></span><span class="sig-name descname"><span class="pre">internal_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/controllers/routes.html#internal_error"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.controllers.routes.internal_error" title="Link to this definition">¶</a></dt>
+<dd><p>Manejador de errores 500.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Devuelve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mensaje de error</p>
+</dd>
+<dt class="field-even">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON</p>
+</dd>
+</dl>
+</dd></dl>
+
+<section id="descripcion-general">
+<h2>Descripción General<a class="headerlink" href="#descripcion-general" title="Link to this heading">¶</a></h2>
+<p>El módulo de controladores contiene las rutas y endpoints de la aplicación Flask,
+siguiendo el patrón MVC (Model-View-Controller). Define los siguientes endpoints:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/</span></code> - Página principal</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/transcribe</span></code> - Transcribir texto a Braille</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/validate</span></code> - Validar si un texto puede ser transcrito</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/generate-signage</span></code> - Generar PDF con señalética Braille</p></li>
+</ul>
+</section>
+<section id="endpoints-disponibles">
+<h2>Endpoints disponibles<a class="headerlink" href="#endpoints-disponibles" title="Link to this heading">¶</a></h2>
+<section id="get">
+<h3>GET /<a class="headerlink" href="#get" title="Link to this heading">¶</a></h3>
+<p>Renderiza la página principal de la aplicación.</p>
+<p><strong>Respuesta:</strong> HTML de la interfaz de usuario</p>
+</section>
+<section id="post-api-transcribe">
+<h3>POST /api/transcribe<a class="headerlink" href="#post-api-transcribe" title="Link to this heading">¶</a></h3>
+<p>Endpoint para transcribir texto español a Braille.</p>
+<p><strong>Request:</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola Mundo&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Response (Éxito):</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;success&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;original_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola Mundo&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;braille_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;⠓⠕⠇⠁ ⠍⠥⠝⠙⠕&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Response (Error):</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;success&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Texto vacío no permitido&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="post-api-validate">
+<h3>POST /api/validate<a class="headerlink" href="#post-api-validate" title="Link to this heading">¶</a></h3>
+<p>Endpoint para validar si un texto puede ser transcrito.</p>
+<p><strong>Request:</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola Mundo&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Response:</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;valid&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Texto válido&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;unsupported_characters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="post-api-generate-signage">
+<h3>POST /api/generate-signage<a class="headerlink" href="#post-api-generate-signage" title="Link to this heading">¶</a></h3>
+<p>Endpoint para generar señalética Braille en formato PDF.</p>
+<p><strong>Request:</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;original_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hola Mundo&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;braille_text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;⠓⠕⠇⠁ ⠍⠥⠝⠙⠕&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Response:</strong> Archivo PDF (descarga)</p>
+</section>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2025, Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/modules/controllers.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+    <a href="https://github.com/DJoel07/Sistema-Transcripcion-Braille" class="github">
+        <img src="../_static/github-banner.svg" alt="Fork me on GitHub" class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

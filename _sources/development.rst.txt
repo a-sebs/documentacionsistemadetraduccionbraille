@@ -1,0 +1,299 @@
+Guía de Desarrollo
+==================
+
+Arquitectura del Proyecto
+--------------------------
+
+El proyecto sigue una **Arquitectura de Tres Capas**:
+
+::
+
+    ┌─────────────────────────────────────┐
+    │   Capa de Presentación (Frontend)  │
+    │   HTML/CSS/JavaScript               │
+    └─────────────────┬───────────────────┘
+                      │
+    ┌─────────────────▼───────────────────┐
+    │   Capa de Lógica de Negocio        │
+    │   Flask + Motor de Transcripción    │
+    └─────────────────┬───────────────────┘
+                      │
+    ┌─────────────────▼───────────────────┐
+    │   Capa de Datos                     │
+    │   Mapeos Braille (JSON/Python)      │
+    └─────────────────────────────────────┘
+
+Estructura del Código
+---------------------
+
+.. code-block:: text
+
+   src/
+   ├── __init__.py
+   ├── controllers/
+   │   ├── __init__.py
+   │   └── routes.py              # Endpoints Flask
+   ├── core/
+   │   ├── __init__.py
+   │   ├── transcription_engine.py # Motor de transcripción
+   │   └── signage_generator.py   # Generador de PDF
+   ├── services/
+   │   ├── __init__.py
+   │   └── transcription_service.py # Lógica de negocio
+   ├── data/
+   │   ├── __init__.py
+   │   └── braille_mappings.py     # Mapeos Braille
+   ├── templates/
+   │   └── index.html              # Frontend
+   └── static/
+       ├── css/
+       │   └── styles.css
+       └── js/
+           └── app.js
+
+Flujo de Solicitud
+------------------
+
+Una solicitud de transcripción sigue este flujo:
+
+1. **Frontend (JavaScript)** → Envía JSON con texto a transcribir
+2. **Controlador (routes.py)** → Recibe solicitud en ``/api/transcribe``
+3. **Servicio (transcription_service.py)** → Orquesta la lógica
+4. **Motor (transcription_engine.py)** → Realiza la transcripción
+5. **Datos (braille_mappings.py)** → Proporciona mapeos
+6. **Respuesta** → JSON con resultado regresa al frontend
+
+Configuración de Ambiente
+-------------------------
+
+Las variables de entorno se configuran en el archivo ``.env`` o por línea de comandos:
+
+.. code-block:: bash
+
+   # Configuración Flask
+   FLASK_APP=app.py
+   FLASK_ENV=development      # development, production, testing
+   FLASK_HOST=0.0.0.0
+   FLASK_PORT=5000
+   
+   # Configuración de seguridad
+   SECRET_KEY=tu-clave-secreta-aqui
+
+Desarrollo Local
+----------------
+
+1. **Crear rama de feature:**
+
+   .. code-block:: bash
+
+      git checkout develop
+      git checkout -b feature/mi-nueva-funcionalidad
+
+2. **Instalar dependencias de desarrollo:**
+
+   .. code-block:: bash
+
+      pip install -r requirements.txt
+      pip install pytest pytest-cov
+
+3. **Escribir código y tests:**
+
+   Mantén la cobertura de tests por encima del 80%.
+
+4. **Ejecutar tests:**
+
+   .. code-block:: bash
+
+      pytest tests/ -v
+      pytest tests/ --cov=src --cov-report=html
+
+5. **Hacer commit con mensajes convencionales:**
+
+   .. code-block:: bash
+
+      git add .
+      git commit -m "feat: descripción de la funcionalidad"
+      git commit -m "fix: descripción del fix"
+      git commit -m "docs: descripción de cambios en docs"
+
+6. **Hacer push y crear Pull Request:**
+
+   .. code-block:: bash
+
+      git push origin feature/mi-nueva-funcionalidad
+
+Convenciones de Código
+----------------------
+
+**Python Style Guide (PEP 8)**
+
+.. code-block:: python
+
+   # Bueno
+   def transcribe_text(text: str) -> str:
+       """Transcribe texto español a Braille."""
+       result = []
+       for char in text:
+           result.append(map_to_braille(char))
+       return ''.join(result)
+
+   # Malo
+   def trans(t):
+       r=[]
+       for c in t:
+           r.append(m(c))
+       return ''.join(r)
+
+**Documentación de funciones:**
+
+Todas las funciones deben tener docstrings siguiendo Google style:
+
+.. code-block:: python
+
+   def calculate_distance(x1: float, y1: float, x2: float, y2: float) -> float:
+       """Calcula la distancia euclidiana entre dos puntos.
+       
+       Args:
+           x1: Coordenada X del primer punto
+           y1: Coordenada Y del primer punto
+           x2: Coordenada X del segundo punto
+           y2: Coordenada Y del segundo punto
+           
+       Returns:
+           float: La distancia euclidiana entre los dos puntos
+           
+       Raises:
+           ValueError: Si las coordenadas no son números
+           
+       Example:
+           >>> distance = calculate_distance(0, 0, 3, 4)
+           >>> print(distance)
+           5.0
+       """
+       pass
+
+Pruebas Unitarias
+-----------------
+
+Usa pytest para las pruebas:
+
+.. code-block:: python
+
+   import pytest
+   from src.core.transcription_engine import BrailleTranscriptionEngine
+
+   @pytest.fixture
+   def engine():
+       return BrailleTranscriptionEngine()
+
+   def test_transcribe_simple_letter(engine):
+       result = engine.transcribe('a')
+       assert result == '⠁'
+
+   def test_transcribe_multiple_letters(engine):
+       result = engine.transcribe('ab')
+       assert result == '⠁⠃'
+
+   def test_unsupported_character(engine):
+       with pytest.raises(ValueError):
+           engine.transcribe('@')
+
+Ejecución de pruebas:
+
+.. code-block:: bash
+
+   # Ejecutar todas las pruebas
+   pytest
+   
+   # Ejecutar con verbose
+   pytest -v
+   
+   # Ejecutar con cobertura
+   pytest --cov=src tests/
+   
+   # Ejecutar una prueba específica
+   pytest tests/test_transcription_engine.py::test_transcribe_simple_letter
+
+Documentación del Código
+------------------------
+
+Genera documentación automática con Sphinx:
+
+.. code-block:: bash
+
+   cd source/
+   make html
+   # O en Windows:
+   make.bat html
+
+La documentación generada estará en ``build/html/index.html``.
+
+Workflow con Git
+----------------
+
+**Feature Branch Workflow:**
+
+.. code-block:: bash
+
+   # 1. Crear rama desde develop
+   git checkout develop
+   git pull origin develop
+   git checkout -b feature/nombre-funcionalidad
+
+   # 2. Hacer cambios y commits
+   git add .
+   git commit -m "feat: descripción"
+
+   # 3. Push a repositorio remoto
+   git push origin feature/nombre-funcionalidad
+
+   # 4. Crear Pull Request en GitHub
+
+   # 5. Una vez aprobado, merge a develop
+   git checkout develop
+   git merge feature/nombre-funcionalidad
+
+   # 6. Delete rama local y remota
+   git branch -d feature/nombre-funcionalidad
+   git push origin --delete feature/nombre-funcionalidad
+
+**Versioning:**
+
+Usamos Semantic Versioning (MAJOR.MINOR.PATCH):
+
+- **MAJOR:** Cambios incompatibles con versiones anteriores
+- **MINOR:** Nuevas funcionalidades compatibles hacia atrás
+- **PATCH:** Correcciones de bugs
+
+Deployment
+----------
+
+**Producción (Docker):**
+
+.. code-block:: bash
+
+   # Construir imagen
+   docker build -t braille-transcriptor:1.0 .
+   
+   # Ejecutar contenedor
+   docker run -d -p 5000:5000 \
+     -e FLASK_ENV=production \
+     -e SECRET_KEY=tu-clave-segura \
+     --name braille-app \
+     braille-transcriptor:1.0
+
+**Notas importantes:**
+
+- Siempre usa una ``SECRET_KEY`` diferente en producción
+- Asegúrate de que ``DEBUG = False`` en producción
+- Configura un reverse proxy (nginx) delante de Flask
+- Usa un gestor de procesos (gunicorn, uWSGI) para múltiples workers
+
+Recursos Útiles
+---------------
+
+- `Flask Documentation <https://flask.palletsprojects.com/>`_
+- `ReportLab Documentation <https://www.reportlab.com/docs/reportlab-userguide.pdf>`_
+- `Unicode Braille Patterns <https://unicode-table.com/en/blocks/braille-patterns/>`_
+- `Pytest Documentation <https://docs.pytest.org/>`_
+- `Sphinx Documentation <https://www.sphinx-doc.org/>`_
