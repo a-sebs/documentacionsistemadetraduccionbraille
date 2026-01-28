@@ -57,6 +57,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">Referencia de módulos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development.html">Guía de Desarrollo</a></li>
 </ul>
@@ -100,6 +101,7 @@
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.data.braille_mappings</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrailleMappings</span>
 
 
@@ -108,6 +110,10 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">BrailleTranscriptionEngine</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Motor principal de transcripción de texto español a Braille.&quot;&quot;&quot;</span>
     
+    <span class="c1"># Constantes de validación</span>
+    <span class="n">MAX_TEXT_LENGTH</span> <span class="o">=</span> <span class="mi">500</span>  <span class="c1"># Límite máximo de caracteres</span>
+    <span class="n">MAX_CONSECUTIVE_SPACES</span> <span class="o">=</span> <span class="mi">2</span>  <span class="c1"># Máximo de espacios consecutivos permitidos</span>
+    
 <div class="viewcode-block" id="BrailleTranscriptionEngine.__init__">
 <a class="viewcode-back" href="../../../modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.__init__">[documentos]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -115,7 +121,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_alphabet_mapping</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_numbers</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_number_mapping</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_punctuation</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_punctuation_mapping</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_number_sign</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">NUMBER_SIGN</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_number_sign</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">NUMBER_SIGN</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_capital_sign</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">CAPITAL_SIGN</span></div>
 
     
 <div class="viewcode-block" id="BrailleTranscriptionEngine.transcribe">
@@ -124,6 +131,15 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Transcribe un texto completo de español a Braille.</span>
 <span class="sd">        </span>
+<span class="sd">        Técnicas de prueba aplicadas:</span>
+<span class="sd">        - Partición de Equivalencias: Letras (a-z), números (0-9), puntuación, acentos</span>
+<span class="sd">        - Análisis de Valores Límite: Texto vacío, longitud máxima (500 caracteres)</span>
+<span class="sd">        - Pruebas de Robustez: Múltiples espacios, puntuación duplicada, mayúsculas</span>
+<span class="sd">        </span>
+<span class="sd">        Mayúsculas en Braille:</span>
+<span class="sd">        - Se indica con el signo ⠨ (puntos 4,6) antes de la letra</span>
+<span class="sd">        - Ejemplo: &quot;Hola&quot; → &quot;⠨⠓⠕⠇⠁&quot;</span>
+<span class="sd">        </span>
 <span class="sd">        Args:</span>
 <span class="sd">            text (str): Texto en español a transcribir</span>
 <span class="sd">            </span>
@@ -131,10 +147,31 @@
 <span class="sd">            str: Texto transcrito a Braille</span>
 <span class="sd">            </span>
 <span class="sd">        Raises:</span>
-<span class="sd">            ValueError: Si el texto contiene caracteres no soportados</span>
+<span class="sd">            ValueError: Si el texto contiene caracteres no soportados o excede límites</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+        <span class="c1"># Validación 1: Texto vacío</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
             <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        
+        <span class="c1"># Validación 2: Límite de longitud</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_TEXT_LENGTH</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;El texto excede el límite máximo de </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">MAX_TEXT_LENGTH</span><span class="si">}</span><span class="s2"> caracteres. &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;Longitud actual: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        
+        <span class="c1"># Normalización: Eliminar espacios al inicio y final</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        
+        <span class="c1"># Normalización: Reducir múltiples espacios consecutivos a uno solo</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalize_spaces</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        
+        <span class="c1"># Validación 3: Verificar caracteres no soportados antes de procesar</span>
+        <span class="n">unsupported</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_unsupported_characters</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unsupported</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;El texto contiene caracteres no soportados: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">unsupported</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
         
         <span class="n">result_chars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
@@ -144,52 +181,105 @@
             
             <span class="c1"># Procesar números (pueden ser múltiples dígitos)</span>
             <span class="k">if</span> <span class="n">char</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
-                <span class="n">number_sequence</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_number_sequence</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+                <span class="n">number_sequence</span><span class="p">,</span> <span class="n">digits_processed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_process_number_sequence</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
                 <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">number_sequence</span><span class="p">)</span>
-                <span class="c1"># Avanzar el índice por todos los dígitos procesados</span>
-                <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
-                    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="n">digits_processed</span>
                 <span class="k">continue</span>
             
-            <span class="c1"># Procesar letras</span>
-            <span class="k">if</span> <span class="n">char</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span><span class="p">:</span>
-                <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span><span class="p">[</span><span class="n">char</span><span class="o">.</span><span class="n">lower</span><span class="p">()])</span>
+            <span class="c1"># Procesar letras (manteniendo mayúsculas)</span>
+            <span class="n">char_lower</span> <span class="o">=</span> <span class="n">char</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">char_lower</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span><span class="p">:</span>
+                <span class="c1"># Si es mayúscula, agregar el signo de mayúscula antes</span>
+                <span class="k">if</span> <span class="n">char</span><span class="o">.</span><span class="n">isupper</span><span class="p">():</span>
+                    <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_capital_sign</span><span class="p">)</span>
+                <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span><span class="p">[</span><span class="n">char_lower</span><span class="p">])</span>
             <span class="c1"># Procesar signos de puntuación</span>
             <span class="k">elif</span> <span class="n">char</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_punctuation</span><span class="p">:</span>
+                <span class="c1"># Evitar puntuación duplicada consecutiva (excepto espacios)</span>
+                <span class="k">if</span> <span class="n">char</span> <span class="o">!=</span> <span class="s1">&#39; &#39;</span> <span class="ow">and</span> <span class="n">result_chars</span> <span class="ow">and</span> <span class="n">result_chars</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_punctuation</span><span class="p">[</span><span class="n">char</span><span class="p">]:</span>
+                    <span class="c1"># Saltar puntuación duplicada</span>
+                    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="k">continue</span>
                 <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_punctuation</span><span class="p">[</span><span class="n">char</span><span class="p">])</span>
-            <span class="c1"># Procesar mayúsculas (en Braille español se ignoran o se marca con signo especial)</span>
-            <span class="k">elif</span> <span class="n">char</span><span class="o">.</span><span class="n">isupper</span><span class="p">()</span> <span class="ow">and</span> <span class="n">char</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span><span class="p">:</span>
-                <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span><span class="p">[</span><span class="n">char</span><span class="o">.</span><span class="n">lower</span><span class="p">()])</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Carácter no soportado: &#39;</span><span class="si">{</span><span class="n">char</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+            <span class="c1"># Espacio (ya manejado en _punctuation, pero por claridad)</span>
+            <span class="k">elif</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39; &#39;</span><span class="p">:</span>
+                <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
             
             <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
         
-        <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result_chars</span><span class="p">)</span></div>
+        <span class="c1"># Post-procesamiento: Limpiar espacios múltiples en el resultado</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result_chars</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39; {2,}&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>  <span class="c1"># Reducir múltiples espacios a uno</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>  <span class="c1"># Eliminar espacios al inicio/final</span>
+        
+        <span class="k">return</span> <span class="n">result</span></div>
 
     
-    <span class="k">def</span><span class="w"> </span><span class="nf">_process_number_sequence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize_spaces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Normaliza espacios en el texto.</span>
+<span class="sd">        </span>
+<span class="sd">        - Reduce múltiples espacios consecutivos a uno solo</span>
+<span class="sd">        - Elimina espacios antes/después de puntuación</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            text (str): Texto a normalizar</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            str: Texto con espacios normalizados</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Reducir múltiples espacios a uno solo</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39; {2,}&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        
+        <span class="c1"># Eliminar espacios antes de puntuación de cierre</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39; +([.,;:?!)])&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;\1&#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        
+        <span class="c1"># Eliminar espacios después de puntuación de apertura</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;([¿¡(]) +&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;\1&#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">text</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_process_number_sequence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Procesa una secuencia de números según las reglas Braille.</span>
 <span class="sd">        </span>
-<span class="sd">        El signo de número solo se coloca al principio de la secuencia.</span>
+<span class="sd">        Maneja:</span>
+<span class="sd">        - Números enteros: 123 → ⠼ ⠁ ⠃ ⠉ (con espacios entre dígitos)</span>
+<span class="sd">        - Números con punto decimal: 12.5 → ⠼ ⠁ ⠃ ⠲ ⠑</span>
+<span class="sd">        - Números con coma decimal: 12,5 → ⠼ ⠁ ⠃ ⠂ ⠑</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
 <span class="sd">            text (str): Texto completo</span>
 <span class="sd">            start_index (int): Índice donde comienza la secuencia numérica</span>
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
-<span class="sd">            str: Secuencia de números en Braille con el signo de número</span>
+<span class="sd">            tuple[str, int]: (Secuencia en Braille, cantidad de caracteres procesados)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">braille_numbers</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_number_sign</span><span class="p">]</span>
-        
+        <span class="n">digits_processed</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">i</span> <span class="o">=</span> <span class="n">start_index</span>
-        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
-            <span class="n">digit</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-            <span class="n">braille_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_numbers</span><span class="p">[</span><span class="n">digit</span><span class="p">])</span>
-            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
         
-        <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">braille_numbers</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+            <span class="n">char</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            
+            <span class="c1"># Procesar dígitos</span>
+            <span class="k">if</span> <span class="n">char</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+                <span class="n">braille_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>  <span class="c1"># Espacio antes de cada dígito</span>
+                <span class="n">braille_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_numbers</span><span class="p">[</span><span class="n">char</span><span class="p">])</span>
+                <span class="n">digits_processed</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="c1"># Procesar separadores decimales (punto o coma)</span>
+            <span class="k">elif</span> <span class="n">char</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="s1">&#39;,&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+                <span class="c1"># Verificar que hay un dígito después del separador</span>
+                <span class="n">braille_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>  <span class="c1"># Espacio antes del separador</span>
+                <span class="n">braille_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_punctuation</span><span class="p">[</span><span class="n">char</span><span class="p">])</span>
+                <span class="n">digits_processed</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Fin de la secuencia numérica</span>
+                <span class="k">break</span>
+        
+        <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">braille_numbers</span><span class="p">),</span> <span class="n">digits_processed</span>
     
 <div class="viewcode-block" id="BrailleTranscriptionEngine.is_character_supported">
 <a class="viewcode-back" href="../../../modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.is_character_supported">[documentos]</a>
@@ -197,15 +287,25 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Verifica si un carácter es soportado por el sistema.</span>
 <span class="sd">        </span>
+<span class="sd">        Técnica: Partición de Equivalencias</span>
+<span class="sd">        - Clase 1: Letras del alfabeto (a-z, ñ, vocales acentuadas)</span>
+<span class="sd">        - Clase 2: Números (0-9)</span>
+<span class="sd">        - Clase 3: Puntuación soportada</span>
+<span class="sd">        - Clase 4: Espacios en blanco</span>
+<span class="sd">        </span>
 <span class="sd">        Args:</span>
 <span class="sd">            char (str): Carácter a verificar</span>
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            bool: True si el carácter es soportado, False en caso contrario</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">char</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span> <span class="ow">or</span> 
+        <span class="c1"># Normalizar a minúsculas para verificación</span>
+        <span class="n">char_lower</span> <span class="o">=</span> <span class="n">char</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        
+        <span class="k">return</span> <span class="p">(</span><span class="n">char_lower</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alphabet</span> <span class="ow">or</span> 
                 <span class="n">char</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_punctuation</span> <span class="ow">or</span> 
-                <span class="n">char</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span></div>
+                <span class="n">char</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">or</span>
+                <span class="n">char</span><span class="o">.</span><span class="n">isspace</span><span class="p">())</span></div>
 
     
 <div class="viewcode-block" id="BrailleTranscriptionEngine.get_unsupported_characters">
@@ -214,11 +314,15 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Identifica caracteres no soportados en un texto.</span>
 <span class="sd">        </span>
+<span class="sd">        Técnica: Análisis de Valores Frontera</span>
+<span class="sd">        - Identifica caracteres especiales no soportados</span>
+<span class="sd">        - Ordena alfabéticamente para mejor legibilidad</span>
+<span class="sd">        </span>
 <span class="sd">        Args:</span>
 <span class="sd">            text (str): Texto a analizar</span>
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
-<span class="sd">            List[str]: Lista de caracteres no soportados (sin duplicados)</span>
+<span class="sd">            List[str]: Lista de caracteres no soportados (sin duplicados, ordenados)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">unsupported</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         
@@ -226,7 +330,235 @@
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_character_supported</span><span class="p">(</span><span class="n">char</span><span class="p">):</span>
                 <span class="n">unsupported</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
         
-        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">unsupported</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">unsupported</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="BrailleTranscriptionEngine.validate_text_length">
+<a class="viewcode-back" href="../../../modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.validate_text_length">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_text_length</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Valida que el texto no exceda el límite máximo.</span>
+<span class="sd">        </span>
+<span class="sd">        Técnica: Análisis de Valores Límite</span>
+<span class="sd">        - Valor mínimo: 0 caracteres (válido)</span>
+<span class="sd">        - Valor máximo: MAX_TEXT_LENGTH caracteres (válido)</span>
+<span class="sd">        - Valor límite superior: MAX_TEXT_LENGTH + 1 (inválido)</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            text (str): Texto a validar</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: True si la longitud es válida, False en caso contrario</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_TEXT_LENGTH</span></div>
+
+    
+<div class="viewcode-block" id="BrailleTranscriptionEngine.get_validation_errors">
+<a class="viewcode-back" href="../../../modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.get_validation_errors">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_validation_errors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Obtiene una lista de errores de validación para un texto.</span>
+<span class="sd">        </span>
+<span class="sd">        Técnica: Pruebas de Robustez</span>
+<span class="sd">        - Valida múltiples condiciones</span>
+<span class="sd">        - Retorna todos los errores encontrados</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            text (str): Texto a validar</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            List[str]: Lista de mensajes de error (vacía si no hay errores)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="c1"># Error 1: Texto vacío después de normalizar</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;El texto está vacío o solo contiene espacios&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">errors</span>  <span class="c1"># No tiene sentido validar más si está vacío</span>
+        
+        <span class="c1"># Error 2: Excede longitud máxima</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">validate_text_length</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;El texto excede el límite de </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">MAX_TEXT_LENGTH</span><span class="si">}</span><span class="s2"> caracteres &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;(actual: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span>
+            <span class="p">)</span>
+        
+        <span class="c1"># Error 3: Caracteres no soportados</span>
+        <span class="n">unsupported</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_unsupported_characters</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unsupported</span><span class="p">:</span>
+            <span class="n">chars_display</span> <span class="o">=</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">unsupported</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>  <span class="c1"># Mostrar máximo 10</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">unsupported</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+                <span class="n">chars_display</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; y </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">unsupported</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="si">}</span><span class="s2"> más&quot;</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Caracteres no soportados: </span><span class="si">{</span><span class="n">chars_display</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">errors</span></div>
+
+    
+    <span class="c1"># =========================================================================</span>
+    <span class="c1"># TRANSCRIPCIÓN INVERSA (Braille → Español) - Iteración 2 HU-004</span>
+    <span class="c1"># =========================================================================</span>
+    
+<div class="viewcode-block" id="BrailleTranscriptionEngine.transcribe_to_spanish">
+<a class="viewcode-back" href="../../../modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.transcribe_to_spanish">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">transcribe_to_spanish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Transcribe texto Braille Unicode a español.</span>
+<span class="sd">        </span>
+<span class="sd">        Esta funcionalidad permite a usuarios que reciben textos en Braille</span>
+<span class="sd">        convertirlos a texto legible en español convencional.</span>
+<span class="sd">        </span>
+<span class="sd">        Reglas de transcripción inversa:</span>
+<span class="sd">        - ⠨ (puntos 4,6) indica que la siguiente letra es mayúscula</span>
+<span class="sd">        - ⠼ (puntos 3,4,5,6) indica inicio de secuencia numérica</span>
+<span class="sd">        - Los números terminan al encontrar un espacio o letra</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            braille_text (str): Texto en Braille Unicode</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            str: Texto transcrito a español</span>
+<span class="sd">            </span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: Si el texto contiene caracteres Braille no reconocidos</span>
+<span class="sd">            </span>
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; engine.transcribe_to_spanish(&quot;⠨⠓⠕⠇⠁&quot;)</span>
+<span class="sd">            &#39;Hola&#39;</span>
+<span class="sd">            &gt;&gt;&gt; engine.transcribe_to_spanish(&quot;⠼ ⠁ ⠃ ⠉&quot;)</span>
+<span class="sd">            &#39;123&#39;</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Validación: Texto vacío</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">braille_text</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">braille_text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        
+        <span class="c1"># Obtener mapeos inversos</span>
+        <span class="n">inverse_alphabet</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_inverse_alphabet_mapping</span><span class="p">()</span>
+        <span class="n">inverse_numbers</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_inverse_number_mapping</span><span class="p">()</span>
+        <span class="n">inverse_punctuation</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_inverse_punctuation_mapping</span><span class="p">()</span>
+        
+        <span class="n">result_chars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">is_capital</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># Siguiente letra es mayúscula</span>
+        <span class="n">is_number_mode</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># Modo numérico activo</span>
+        
+        <span class="c1"># Normalizar espacios</span>
+        <span class="n">braille_text</span> <span class="o">=</span> <span class="n">braille_text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">braille_text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39; {2,}&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">)</span>
+        
+        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">braille_text</span><span class="p">):</span>
+            <span class="n">char</span> <span class="o">=</span> <span class="n">braille_text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            
+            <span class="c1"># Ignorar espacios entre caracteres Braille (formato de número)</span>
+            <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39; &#39;</span><span class="p">:</span>
+                <span class="c1"># Si estamos en modo número y hay espacio, verificar si sigue un dígito</span>
+                <span class="k">if</span> <span class="n">is_number_mode</span><span class="p">:</span>
+                    <span class="c1"># Mirar adelante para ver si sigue siendo número</span>
+                    <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">braille_text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">braille_text</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">inverse_numbers</span><span class="p">:</span>
+                        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="k">continue</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="c1"># Fin del modo numérico</span>
+                        <span class="n">is_number_mode</span> <span class="o">=</span> <span class="kc">False</span>
+                        <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">continue</span>
+            
+            <span class="c1"># Detectar signo de mayúscula</span>
+            <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_capital_sign</span><span class="p">:</span>
+                <span class="n">is_capital</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">continue</span>
+            
+            <span class="c1"># Detectar signo de número</span>
+            <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_number_sign</span><span class="p">:</span>
+                <span class="n">is_number_mode</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">continue</span>
+            
+            <span class="c1"># Procesar según el modo actual</span>
+            <span class="k">if</span> <span class="n">is_number_mode</span> <span class="ow">and</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">inverse_numbers</span><span class="p">:</span>
+                <span class="c1"># Transcribir como número</span>
+                <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inverse_numbers</span><span class="p">[</span><span class="n">char</span><span class="p">])</span>
+            <span class="k">elif</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">inverse_alphabet</span><span class="p">:</span>
+                <span class="c1"># Transcribir como letra</span>
+                <span class="n">letter</span> <span class="o">=</span> <span class="n">inverse_alphabet</span><span class="p">[</span><span class="n">char</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">is_capital</span><span class="p">:</span>
+                    <span class="n">letter</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+                    <span class="n">is_capital</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">letter</span><span class="p">)</span>
+                <span class="c1"># Salir del modo numérico si encontramos una letra</span>
+                <span class="n">is_number_mode</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">elif</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">inverse_punctuation</span><span class="p">:</span>
+                <span class="c1"># Transcribir como puntuación</span>
+                <span class="n">result_chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inverse_punctuation</span><span class="p">[</span><span class="n">char</span><span class="p">])</span>
+                <span class="c1"># Salir del modo numérico si encontramos puntuación (excepto . y ,)</span>
+                <span class="k">if</span> <span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;⠲&#39;</span><span class="p">,</span> <span class="s1">&#39;⠂&#39;</span><span class="p">]:</span>
+                    <span class="n">is_number_mode</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Carácter no reconocido</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Carácter Braille no reconocido: &#39;</span><span class="si">{</span><span class="n">char</span><span class="si">}</span><span class="s2">&#39; (U+</span><span class="si">{</span><span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">)</span><span class="si">:</span><span class="s2">04X</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="p">)</span>
+            
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+        
+        <span class="c1"># Limpiar resultado</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result_chars</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39; {2,}&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        
+        <span class="k">return</span> <span class="n">result</span></div>
+
+    
+<div class="viewcode-block" id="BrailleTranscriptionEngine.is_braille_character">
+<a class="viewcode-back" href="../../../modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.is_braille_character">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_braille_character</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">char</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Verifica si un carácter es un símbolo Braille Unicode válido.</span>
+<span class="sd">        </span>
+<span class="sd">        Los caracteres Braille están en el rango Unicode U+2800 a U+28FF.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            char (str): Carácter a verificar</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: True si es un carácter Braille válido</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">char</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">code_point</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mh">0x2800</span> <span class="o">&lt;=</span> <span class="n">code_point</span> <span class="o">&lt;=</span> <span class="mh">0x28FF</span> <span class="ow">or</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39; &#39;</span></div>
+
+    
+<div class="viewcode-block" id="BrailleTranscriptionEngine.get_unsupported_braille_characters">
+<a class="viewcode-back" href="../../../modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_braille_characters">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unsupported_braille_characters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Identifica caracteres Braille no soportados en un texto.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            braille_text (str): Texto Braille a analizar</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            List[str]: Lista de caracteres no soportados</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">inverse_alphabet</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_inverse_alphabet_mapping</span><span class="p">()</span>
+        <span class="n">inverse_numbers</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_inverse_number_mapping</span><span class="p">()</span>
+        <span class="n">inverse_punctuation</span> <span class="o">=</span> <span class="n">BrailleMappings</span><span class="o">.</span><span class="n">get_inverse_punctuation_mapping</span><span class="p">()</span>
+        
+        <span class="n">unsupported</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">special_chars</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_capital_sign</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_number_sign</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">}</span>
+        
+        <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">braille_text</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">special_chars</span> <span class="ow">and</span> \
+               <span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">inverse_alphabet</span> <span class="ow">and</span> \
+               <span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">inverse_numbers</span> <span class="ow">and</span> \
+               <span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">inverse_punctuation</span><span class="p">:</span>
+                <span class="n">unsupported</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">unsupported</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

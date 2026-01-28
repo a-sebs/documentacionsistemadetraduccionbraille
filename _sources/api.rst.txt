@@ -1,0 +1,51 @@
+API y Documentación interactiva (Swagger)
+=========================================
+
+La API REST del proyecto está documentada y disponible de forma interactiva
+mediante Swagger UI. Puedes usar la interfaz para probar los endpoints, ver
+los modelos de request/response y descargar el especificación OpenAPI.
+
+Acceso a la documentación
+-------------------------
+
+- Swagger UI (interfaz interactiva): ``/docs``
+- Especificación OpenAPI (JSON): ``/apispec.json``
+
+Endpoints destacados
+--------------------
+
+- ``POST /api/transcribe`` — Transcribe texto español a Braille.
+  - Request JSON: ``{"text": "Baño"}``
+  - Response JSON: ``{"original": "Baño", "braille": "⠃...", "success": true}``
+
+- ``POST /api/pdf`` — Genera y descarga un PDF con señalética Braille.
+  - Request JSON: ``{"text": "Baño"}``
+  - Response: archivo PDF descargable
+
+- ``GET /api/health`` — Health check simple.
+- ``GET /api/info`` — Información del sistema (versiones, límites, caracteres).
+
+Ejemplo rápido con cURL
+-----------------------
+
+Transcribir texto:
+
+.. code-block:: bash
+
+   curl -X POST http://localhost:5000/api/transcribe \
+     -H "Content-Type: application/json" \
+     -d '{"text": "Baño Piso 2"}'
+
+Generar PDF (descarga):
+
+.. code-block:: bash
+
+   curl -X POST http://localhost:5000/api/pdf \
+     -H "Content-Type: application/json" \
+     -d '{"text": "Baño"}' --output signage.pdf
+
+Notas
+-----
+
+- Swagger UI permite hacer "Try it out" sobre cada endpoint.
+- Para que Swagger funcione localmente instala `flasgger` y `flask-cors`.

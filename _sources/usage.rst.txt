@@ -183,3 +183,14 @@ Ejemplo con Python:
    
    with open('signage.pdf', 'wb') as f:
        f.write(pdf_response.content)
+
+Documentación interactiva (Swagger)
+==================================
+
+La API dispone de una interfaz interactiva Swagger (Flasgger) accesible en:
+
+.. code-block:: text
+
+   http://localhost:5000/docs
+
+Desde allí puedes probar los endpoints directamente con "Try it out".

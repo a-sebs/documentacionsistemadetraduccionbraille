@@ -60,8 +60,10 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../modules.html">Referencia de módulos</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="controllers.html">Controladores (Controllers)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controllers.html#id1">Controladores (Controllers)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="core.html">Núcleo (Core)</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Servicios</a></li>
 <li class="toctree-l2"><a class="reference internal" href="data.html">Datos (Data)</a></li>
@@ -165,6 +167,45 @@ y la lógica de negocio, implementando el patrón Service Layer.</p>
 </dd>
 <dt class="field-even">Devuelve<span class="colon">:</span></dt>
 <dd class="field-even"><p>Resultado de validación</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.services.transcription_service.TranscriptionService.transcribe_braille_to_text">
+<span class="sig-name descname"><span class="pre">transcribe_braille_to_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">braille_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(en Python versión 3.14)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(en Python versión 3.14)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/services/transcription_service.html#TranscriptionService.transcribe_braille_to_text"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.services.transcription_service.TranscriptionService.transcribe_braille_to_text" title="Link to this definition">¶</a></dt>
+<dd><p>Transcribe texto Braille a español (HU-004).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>braille_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto en Braille Unicode</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resultado con texto español o error</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.services.transcription_service.TranscriptionService.generate_mirror_signage">
+<span class="sig-name descname"><span class="pre">generate_mirror_signage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">original_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">braille_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(en Python versión 3.14)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(en Python versión 3.14)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/services/transcription_service.html#TranscriptionService.generate_mirror_signage"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.services.transcription_service.TranscriptionService.generate_mirror_signage" title="Link to this definition">¶</a></dt>
+<dd><p>Genera un documento PDF con señalética Braille en ESPEJO (HU-005).</p>
+<p>Este PDF está diseñado para usarse como guía en la escritura
+manual de Braille con punzón y regleta.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>original_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto original en español</p></li>
+<li><p><strong>braille_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto en Braille</p></li>
+</ul>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resultado con buffer PDF o error</p>
 </dd>
 <dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dict[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>, Any]</p>

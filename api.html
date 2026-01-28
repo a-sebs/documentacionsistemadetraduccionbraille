@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API y Documentación interactiva (Swagger) &#8212; Sistema de Transcripción Braille</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=44f98d37" />
+    <script src="_static/documentation_options.js?v=4936afed"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=f85f4cfb"></script>
+    <link rel="author" title="Sobre este documento" href="about.html" />
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Búsqueda" href="search.html" />
+    <link rel="next" title="Referencia de módulos" href="modules.html" />
+    <link rel="prev" title="Guía de Uso" href="usage.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Sistema-Transcripcion-Braille</a></h1>
+
+
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=DJoel07&repo=Sistema-Transcripcion-Braille&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Ir a" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navegación</h3>
+<p class="caption" role="heading"><span class="caption-text">Contenidos:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Guía de Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Guía de Uso</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API y Documentación interactiva (Swagger)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#acceso-a-la-documentacion">Acceso a la documentación</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#endpoints-destacados">Endpoints destacados</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ejemplo-rapido-con-curl">Ejemplo rápido con cURL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notas">Notas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Referencia de módulos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Guía de Desarrollo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Información adicional:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">Acerca del Proyecto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">Licencia</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="usage.html" title="capítulo anterior">Guía de Uso</a></li>
+      <li>Next: <a href="modules.html" title="próximo capítulo">Referencia de módulos</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="api-y-documentacion-interactiva-swagger">
+<h1>API y Documentación interactiva (Swagger)<a class="headerlink" href="#api-y-documentacion-interactiva-swagger" title="Link to this heading">¶</a></h1>
+<p>La API REST del proyecto está documentada y disponible de forma interactiva
+mediante Swagger UI. Puedes usar la interfaz para probar los endpoints, ver
+los modelos de request/response y descargar el especificación OpenAPI.</p>
+<section id="acceso-a-la-documentacion">
+<h2>Acceso a la documentación<a class="headerlink" href="#acceso-a-la-documentacion" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Swagger UI (interfaz interactiva): <code class="docutils literal notranslate"><span class="pre">/docs</span></code></p></li>
+<li><p>Especificación OpenAPI (JSON): <code class="docutils literal notranslate"><span class="pre">/apispec.json</span></code></p></li>
+</ul>
+</section>
+<section id="endpoints-destacados">
+<h2>Endpoints destacados<a class="headerlink" href="#endpoints-destacados" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/transcribe</span></code> — Transcribe texto español a Braille.
+- Request JSON: <code class="docutils literal notranslate"><span class="pre">{&quot;text&quot;:</span> <span class="pre">&quot;Baño&quot;}</span></code>
+- Response JSON: <code class="docutils literal notranslate"><span class="pre">{&quot;original&quot;:</span> <span class="pre">&quot;Baño&quot;,</span> <span class="pre">&quot;braille&quot;:</span> <span class="pre">&quot;⠃...&quot;,</span> <span class="pre">&quot;success&quot;:</span> <span class="pre">true}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/pdf</span></code> — Genera y descarga un PDF con señalética Braille.
+- Request JSON: <code class="docutils literal notranslate"><span class="pre">{&quot;text&quot;:</span> <span class="pre">&quot;Baño&quot;}</span></code>
+- Response: archivo PDF descargable</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/health</span></code> — Health check simple.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/info</span></code> — Información del sistema (versiones, límites, caracteres).</p></li>
+</ul>
+</section>
+<section id="ejemplo-rapido-con-curl">
+<h2>Ejemplo rápido con cURL<a class="headerlink" href="#ejemplo-rapido-con-curl" title="Link to this heading">¶</a></h2>
+<p>Transcribir texto:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:5000/api/transcribe<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;text&quot;: &quot;Baño Piso 2&quot;}&#39;</span>
+</pre></div>
+</div>
+<p>Generar PDF (descarga):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:5000/api/pdf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;text&quot;: &quot;Baño&quot;}&#39;</span><span class="w"> </span>--output<span class="w"> </span>signage.pdf
+</pre></div>
+</div>
+</section>
+<section id="notas">
+<h2>Notas<a class="headerlink" href="#notas" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Swagger UI permite hacer «Try it out» sobre cada endpoint.</p></li>
+<li><p>Para que Swagger funcione localmente instala <cite>flasgger</cite> y <cite>flask-cors</cite>.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2025, Alban Dorian, Aragón Cristian, Chugá Roberth, Pastaz Angel.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/api.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+    <a href="https://github.com/DJoel07/Sistema-Transcripcion-Braille" class="github">
+        <img src="_static/github-banner.svg" alt="Fork me on GitHub" class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

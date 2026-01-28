@@ -57,6 +57,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">Referencia de módulos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development.html">Guía de Desarrollo</a></li>
 </ul>
@@ -226,6 +227,90 @@
             <span class="s1">&#39;valid&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
             <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;El texto es válido para transcripción&#39;</span>
         <span class="p">}</span></div>
+
+    
+    <span class="c1"># =========================================================================</span>
+    <span class="c1"># NUEVOS MÉTODOS - Iteración 2</span>
+    <span class="c1"># =========================================================================</span>
+    
+<div class="viewcode-block" id="TranscriptionService.transcribe_braille_to_text">
+<a class="viewcode-back" href="../../../modules/services.html#src.services.transcription_service.TranscriptionService.transcribe_braille_to_text">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">transcribe_braille_to_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Transcribe texto Braille a español (HU-004).</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            braille_text (str): Texto en Braille Unicode</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict[str, Any]: Resultado con texto español o error</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">braille_text</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">braille_text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="s1">&#39;El texto Braille no puede estar vacío&#39;</span>
+            <span class="p">}</span>
+        
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Validar caracteres Braille soportados</span>
+            <span class="n">unsupported</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="o">.</span><span class="n">get_unsupported_braille_characters</span><span class="p">(</span><span class="n">braille_text</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">unsupported</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">{</span>
+                    <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;Caracteres Braille no reconocidos: </span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unsupported</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="p">}</span>
+            
+            <span class="c1"># Realizar transcripción inversa</span>
+            <span class="n">spanish_text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="o">.</span><span class="n">transcribe_to_spanish</span><span class="p">(</span><span class="n">braille_text</span><span class="p">)</span>
+            
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s1">&#39;braille_text&#39;</span><span class="p">:</span> <span class="n">braille_text</span><span class="p">,</span>
+                <span class="s1">&#39;spanish_text&#39;</span><span class="p">:</span> <span class="n">spanish_text</span>
+            <span class="p">}</span>
+            
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;Error inesperado: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span>
+            <span class="p">}</span></div>
+
+    
+<div class="viewcode-block" id="TranscriptionService.generate_mirror_signage">
+<a class="viewcode-back" href="../../../modules/services.html#src.services.transcription_service.TranscriptionService.generate_mirror_signage">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_mirror_signage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">original_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Genera un documento PDF con señalética Braille en ESPEJO (HU-005).</span>
+<span class="sd">        </span>
+<span class="sd">        Este PDF está diseñado para usarse como guía en la escritura</span>
+<span class="sd">        manual de Braille con punzón y regleta.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            original_text (str): Texto original en español</span>
+<span class="sd">            braille_text (str): Texto en Braille</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict[str, Any]: Resultado con buffer PDF o error</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">pdf_buffer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generator</span><span class="o">.</span><span class="n">generate_mirror_pdf</span><span class="p">(</span><span class="n">original_text</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">)</span>
+            
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s1">&#39;pdf_buffer&#39;</span><span class="p">:</span> <span class="n">pdf_buffer</span><span class="p">,</span>
+                <span class="s1">&#39;filename&#39;</span><span class="p">:</span> <span class="s1">&#39;guia_espejo_braille.pdf&#39;</span>
+            <span class="p">}</span>
+            
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="s1">&#39;error&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;Error al generar PDF espejo: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span>
+            <span class="p">}</span></div>
 </div>
 
 </pre></div>

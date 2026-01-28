@@ -60,8 +60,10 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../modules.html">Referencia de módulos</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="controllers.html">Controladores (Controllers)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controllers.html#id1">Controladores (Controllers)</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Núcleo (Core)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="services.html">Servicios</a></li>
 <li class="toctree-l2"><a class="reference internal" href="data.html">Datos (Data)</a></li>
@@ -116,6 +118,16 @@ siguiendo las reglas del sistema Braille Español.</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.core.transcription_engine.</span></span><span class="sig-name descname"><span class="pre">BrailleTranscriptionEngine</span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(en Python versión 3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Motor principal de transcripción de texto español a Braille.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.MAX_TEXT_LENGTH">
+<span class="sig-name descname"><span class="pre">MAX_TEXT_LENGTH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">500</span></em><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.MAX_TEXT_LENGTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.MAX_CONSECUTIVE_SPACES">
+<span class="sig-name descname"><span class="pre">MAX_CONSECUTIVE_SPACES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.MAX_CONSECUTIVE_SPACES" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.__init__"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.__init__" title="Link to this definition">¶</a></dt>
@@ -126,6 +138,13 @@ siguiendo las reglas del sistema Braille Español.</p>
 <dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.transcribe">
 <span class="sig-name descname"><span class="pre">transcribe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.transcribe"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.transcribe" title="Link to this definition">¶</a></dt>
 <dd><p>Transcribe un texto completo de español a Braille.</p>
+<p>Técnicas de prueba aplicadas:
+- Partición de Equivalencias: Letras (a-z), números (0-9), puntuación, acentos
+- Análisis de Valores Límite: Texto vacío, longitud máxima (500 caracteres)
+- Pruebas de Robustez: Múltiples espacios, puntuación duplicada, mayúsculas</p>
+<p>Mayúsculas en Braille:
+- Se indica con el signo ⠨ (puntos 4,6) antes de la letra
+- Ejemplo: «Hola» → «⠨⠓⠕⠇⠁»</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parámetros<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto en español a transcribir</p>
@@ -137,7 +156,7 @@ siguiendo las reglas del sistema Braille Español.</p>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a></p>
 </dd>
 <dt class="field-even">Muestra<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(en Python versión 3.14)"><strong>ValueError</strong></a> – Si el texto contiene caracteres no soportados</p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(en Python versión 3.14)"><strong>ValueError</strong></a> – Si el texto contiene caracteres no soportados o excede límites</p>
 </dd>
 </dl>
 </dd></dl>
@@ -146,6 +165,11 @@ siguiendo las reglas del sistema Braille Español.</p>
 <dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.is_character_supported">
 <span class="sig-name descname"><span class="pre">is_character_supported</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">char</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(en Python versión 3.14)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.is_character_supported"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.is_character_supported" title="Link to this definition">¶</a></dt>
 <dd><p>Verifica si un carácter es soportado por el sistema.</p>
+<p>Técnica: Partición de Equivalencias
+- Clase 1: Letras del alfabeto (a-z, ñ, vocales acentuadas)
+- Clase 2: Números (0-9)
+- Clase 3: Puntuación soportada
+- Clase 4: Espacios en blanco</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parámetros<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>char</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Carácter a verificar</p>
@@ -163,12 +187,124 @@ siguiendo las reglas del sistema Braille Español.</p>
 <dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_characters">
 <span class="sig-name descname"><span class="pre">get_unsupported_characters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(en Python versión 3.14)"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.get_unsupported_characters"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_characters" title="Link to this definition">¶</a></dt>
 <dd><p>Identifica caracteres no soportados en un texto.</p>
+<p>Técnica: Análisis de Valores Frontera
+- Identifica caracteres especiales no soportados
+- Ordena alfabéticamente para mejor legibilidad</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parámetros<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto a analizar</p>
 </dd>
 <dt class="field-even">Devuelve<span class="colon">:</span></dt>
-<dd class="field-even"><p>Lista de caracteres no soportados (sin duplicados)</p>
+<dd class="field-even"><p>Lista de caracteres no soportados (sin duplicados, ordenados)</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.validate_text_length">
+<span class="sig-name descname"><span class="pre">validate_text_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(en Python versión 3.14)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.validate_text_length"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.validate_text_length" title="Link to this definition">¶</a></dt>
+<dd><p>Valida que el texto no exceda el límite máximo.</p>
+<p>Técnica: Análisis de Valores Límite
+- Valor mínimo: 0 caracteres (válido)
+- Valor máximo: MAX_TEXT_LENGTH caracteres (válido)
+- Valor límite superior: MAX_TEXT_LENGTH + 1 (inválido)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto a validar</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>True si la longitud es válida, False en caso contrario</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(en Python versión 3.14)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.get_validation_errors">
+<span class="sig-name descname"><span class="pre">get_validation_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(en Python versión 3.14)"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.get_validation_errors"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.get_validation_errors" title="Link to this definition">¶</a></dt>
+<dd><p>Obtiene una lista de errores de validación para un texto.</p>
+<p>Técnica: Pruebas de Robustez
+- Valida múltiples condiciones
+- Retorna todos los errores encontrados</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto a validar</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lista de mensajes de error (vacía si no hay errores)</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.transcribe_to_spanish">
+<span class="sig-name descname"><span class="pre">transcribe_to_spanish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">braille_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.transcribe_to_spanish"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.transcribe_to_spanish" title="Link to this definition">¶</a></dt>
+<dd><p>Transcribe texto Braille Unicode a español.</p>
+<p>Esta funcionalidad permite a usuarios que reciben textos en Braille
+convertirlos a texto legible en español convencional.</p>
+<p>Reglas de transcripción inversa:
+- ⠨ (puntos 4,6) indica que la siguiente letra es mayúscula
+- ⠼ (puntos 3,4,5,6) indica inicio de secuencia numérica
+- Los números terminan al encontrar un espacio o letra</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>braille_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto en Braille Unicode</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Texto transcrito a español</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a></p>
+</dd>
+<dt class="field-even">Muestra<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(en Python versión 3.14)"><strong>ValueError</strong></a> – Si el texto contiene caracteres Braille no reconocidos</p>
+</dd>
+</dl>
+<p class="rubric">Ejemplo</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">engine</span><span class="o">.</span><span class="n">transcribe_to_spanish</span><span class="p">(</span><span class="s2">&quot;⠨⠓⠕⠇⠁&quot;</span><span class="p">)</span>
+<span class="go">&#39;Hola&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">engine</span><span class="o">.</span><span class="n">transcribe_to_spanish</span><span class="p">(</span><span class="s2">&quot;⠼ ⠁ ⠃ ⠉&quot;</span><span class="p">)</span>
+<span class="go">&#39;123&#39;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.is_braille_character">
+<span class="sig-name descname"><span class="pre">is_braille_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">char</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(en Python versión 3.14)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.is_braille_character"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.is_braille_character" title="Link to this definition">¶</a></dt>
+<dd><p>Verifica si un carácter es un símbolo Braille Unicode válido.</p>
+<p>Los caracteres Braille están en el rango Unicode U+2800 a U+28FF.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>char</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Carácter a verificar</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>True si es un carácter Braille válido</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(en Python versión 3.14)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_braille_characters">
+<span class="sig-name descname"><span class="pre">get_unsupported_braille_characters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">braille_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(en Python versión 3.14)"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/src/core/transcription_engine.html#BrailleTranscriptionEngine.get_unsupported_braille_characters"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_braille_characters" title="Link to this definition">¶</a></dt>
+<dd><p>Identifica caracteres Braille no soportados en un texto.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>braille_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto Braille a analizar</p>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lista de caracteres no soportados</p>
 </dd>
 <dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
 <dd class="field-odd"><p>List[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)">str</a>]</p>
@@ -289,6 +425,32 @@ visuales del Braille para impresión de señalética.</p>
 </dd>
 <dt class="field-even">Devuelve<span class="colon">:</span></dt>
 <dd class="field-even"><p>Buffer con el contenido del PDF</p>
+</dd>
+<dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>BytesIO</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.core.signage_generator.BrailleSignageGenerator.generate_mirror_pdf">
+<span class="sig-name descname"><span class="pre">generate_mirror_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">original_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">braille_text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/io.html#io.BytesIO" title="(en Python versión 3.14)"><span class="pre">BytesIO</span></a></span></span><a class="reference internal" href="../_modules/src/core/signage_generator.html#BrailleSignageGenerator.generate_mirror_pdf"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#src.core.signage_generator.BrailleSignageGenerator.generate_mirror_pdf" title="Link to this definition">¶</a></dt>
+<dd><p>Genera un documento PDF con representación ESPEJO del texto Braille
+para usar como guía en la escritura manual con punzón y regleta.</p>
+<p>Características del PDF espejo:
+- Texto invertido horizontalmente (derecha a izquierda)
+- Puntos Braille invertidos (1↔4, 2↔5, 3↔6)
+- Instrucciones de uso incluidas
+- Marcas de alineación para regleta</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parámetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>original_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto original en español</p></li>
+<li><p><strong>braille_text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(en Python versión 3.14)"><em>str</em></a>) – Texto transcrito a Braille</p></li>
+</ul>
+</dd>
+<dt class="field-even">Devuelve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Buffer con el contenido del PDF espejo</p>
 </dd>
 <dt class="field-odd">Tipo del valor devuelto<span class="colon">:</span></dt>
 <dd class="field-odd"><p>BytesIO</p>

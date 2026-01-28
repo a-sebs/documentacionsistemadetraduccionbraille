@@ -57,6 +57,8 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html#documentacion-interactiva-swagger">Documentación interactiva (Swagger)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html">Referencia de módulos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development.html">Guía de Desarrollo</a></li>
 </ul>
@@ -95,6 +97,7 @@
 <div class="genindex-jumpbox">
  <a href="#_"><strong>_</strong></a>
  | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
  | <a href="#G"><strong>G</strong></a>
  | <a href="#I"><strong>I</strong></a>
  | <a href="#L"><strong>L</strong></a>
@@ -143,9 +146,21 @@
   </ul></td>
 </tr></table>
 
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.CAPITAL_SIGN">CAPITAL_SIGN (atributo de src.data.braille_mappings.BrailleMappings)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/core.html#src.core.signage_generator.BrailleSignageGenerator.generate_mirror_pdf">generate_mirror_pdf() (método de src.core.signage_generator.BrailleSignageGenerator)</a>
+</li>
+      <li><a href="modules/services.html#src.services.transcription_service.TranscriptionService.generate_mirror_signage">generate_mirror_signage() (método de src.services.transcription_service.TranscriptionService)</a>
+</li>
       <li><a href="modules/core.html#src.core.signage_generator.BrailleSignageGenerator.generate_pdf">generate_pdf() (método de src.core.signage_generator.BrailleSignageGenerator)</a>
 </li>
       <li><a href="modules/controllers.html#src.controllers.routes.generate_signage">generate_signage() (en el módulo src.controllers.routes)</a>
@@ -156,15 +171,29 @@
       </ul></li>
       <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_alphabet_mapping">get_alphabet_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
 </li>
+      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_complete_mapping">get_complete_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
+</li>
+      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_alphabet_mapping">get_inverse_alphabet_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_complete_mapping">get_complete_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
+      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_complete_mapping">get_inverse_complete_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
+</li>
+      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_number_mapping">get_inverse_number_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
+</li>
+      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_punctuation_mapping">get_inverse_punctuation_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
+</li>
+      <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_mirror_dot_mapping">get_mirror_dot_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
 </li>
       <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_number_mapping">get_number_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
 </li>
       <li><a href="modules/data.html#src.data.braille_mappings.BrailleMappings.get_punctuation_mapping">get_punctuation_mapping() (método de clase de src.data.braille_mappings.BrailleMappings)</a>
 </li>
+      <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_braille_characters">get_unsupported_braille_characters() (método de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
+</li>
       <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.get_unsupported_characters">get_unsupported_characters() (método de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
+</li>
+      <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.get_validation_errors">get_validation_errors() (método de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -174,9 +203,11 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="modules/controllers.html#src.controllers.routes.index">index() (en el módulo src.controllers.routes)</a>
 </li>
+      <li><a href="modules/controllers.html#src.controllers.routes.internal_error">internal_error() (en el módulo src.controllers.routes)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/controllers.html#src.controllers.routes.internal_error">internal_error() (en el módulo src.controllers.routes)</a>
+      <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.is_braille_character">is_braille_character() (método de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
 </li>
       <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.is_character_supported">is_character_supported() (método de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
 </li>
@@ -197,6 +228,10 @@
       <li><a href="modules/core.html#src.core.signage_generator.BrailleSignageGenerator.MARGIN_LEFT">MARGIN_LEFT (atributo de src.core.signage_generator.BrailleSignageGenerator)</a>
 </li>
       <li><a href="modules/core.html#src.core.signage_generator.BrailleSignageGenerator.MARGIN_TOP">MARGIN_TOP (atributo de src.core.signage_generator.BrailleSignageGenerator)</a>
+</li>
+      <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.MAX_CONSECUTIVE_SPACES">MAX_CONSECUTIVE_SPACES (atributo de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
+</li>
+      <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.MAX_TEXT_LENGTH">MAX_TEXT_LENGTH (atributo de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
 </li>
       <li>
     module
@@ -284,7 +319,11 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="modules/services.html#src.services.transcription_service.TranscriptionService.transcribe_braille_to_text">transcribe_braille_to_text() (método de src.services.transcription_service.TranscriptionService)</a>
+</li>
       <li><a href="modules/services.html#src.services.transcription_service.TranscriptionService.transcribe_text">transcribe_text() (método de src.services.transcription_service.TranscriptionService)</a>
+</li>
+      <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.transcribe_to_spanish">transcribe_to_spanish() (método de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
 </li>
       <li><a href="modules/services.html#src.services.transcription_service.TranscriptionService">TranscriptionService (clase en src.services.transcription_service)</a>
 </li>
@@ -299,6 +338,8 @@
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="modules/services.html#src.services.transcription_service.TranscriptionService.validate_text">validate_text() (método de src.services.transcription_service.TranscriptionService)</a>
+</li>
+      <li><a href="modules/core.html#src.core.transcription_engine.BrailleTranscriptionEngine.validate_text_length">validate_text_length() (método de src.core.transcription_engine.BrailleTranscriptionEngine)</a>
 </li>
   </ul></td>
 </tr></table>

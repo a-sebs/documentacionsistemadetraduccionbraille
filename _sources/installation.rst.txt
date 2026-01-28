@@ -40,6 +40,16 @@ Instalación Local
 
       pip install -r requirements.txt
 
+4. **Dependencias adicionales para la documentación (Swagger UI)**
+
+   Si quieres la documentación interactiva Swagger en ``/docs``, instala:
+
+   .. code-block:: bash
+
+      pip install flasgger flask-cors
+
+   Esto habilita la interfaz de prueba de API localmente.
+
 4. **Ejecutar la aplicación:**
 
    .. code-block:: bash

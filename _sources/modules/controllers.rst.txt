@@ -5,6 +5,135 @@ Controladores (Controllers)
    :members:
    :undoc-members:
    :show-inheritance:
+   :noindex:
+
+Descripción General
+-------------------
+
+El módulo de controladores contiene las rutas y endpoints de la aplicación Flask,
+siguiendo el patrón MVC (Model-View-Controller). Define los siguientes endpoints
+y recursos relacionados con la API REST.
+
+Endpoints principales
+---------------------
+
+- ``GET /`` — Página principal (interfaz web)
+- ``POST /api/transcribe`` — Transcribir texto a Braille
+- ``POST /api/pdf`` — Generar PDF con señalética Braille (descarga)
+- ``GET /api/health`` — Health check
+- ``GET /api/info`` — Información del sistema
+
+Además, la API está disponible de forma interactiva mediante Swagger UI en
+``/docs`` y la especificación OpenAPI en ``/apispec.json``.
+
+Detalles de endpoints
+---------------------
+
+GET /
+^^^^^
+
+Renderiza la página principal de la aplicación.
+
+**Respuesta:** HTML de la interfaz de usuario
+
+POST /api/transcribe
+^^^^^^^^^^^^^^^^^^^^
+
+Endpoint para transcribir texto español a Braille.
+
+**Request:**
+
+.. code-block:: json
+
+   {
+     "text": "Hola Mundo"
+   }
+
+**Response (Éxito):**
+
+.. code-block:: json
+
+   {
+     "original": "Hola Mundo",
+     "braille": "⠓⠕⠇⠁ ⠍⠥⠝⠙⠕",
+     "character_count": 10,
+     "success": true
+   }
+
+**Response (Error):**
+
+.. code-block:: json
+
+   {
+     "error": "Texto requerido"
+   }
+
+POST /api/pdf
+^^^^^^^^^^^^^
+
+Endpoint para generar señalética Braille en formato PDF (descarga).
+
+**Request:**
+
+.. code-block:: json
+
+   {
+     "text": "Hola Mundo"
+   }
+
+**Response:** Archivo PDF (descarga binaria)
+
+GET /api/health
+^^^^^^^^^^^^^^^
+
+Endpoint simple para verificar el estado de la aplicación.
+
+**Response:**
+
+.. code-block:: json
+
+   {
+     "status": "ok",
+     "message": "Aplicación Braille funcionando correctamente",
+     "version": "1.0.0"
+   }
+
+GET /api/info
+^^^^^^^^^^^^^
+
+Endpoint para obtener información del sistema y límites.
+
+**Response:**
+
+.. code-block:: json
+
+   {
+     "nombre": "Sistema de Transcripción Braille",
+     "descripcion": "Convierte texto español a Braille para señalética accesible",
+     "version": "1.0.0",
+     "caracteres_soportados": {"letras": "a-z, ñ, w", "numeros": "0-9"}
+   }
+
+Pruebas y Swagger
+-----------------
+
+Para probar los endpoints desde el navegador abre ``/docs`` y usa la opción
+"Try it out". También puedes usar cURL o cualquier cliente HTTP.
+
+Ejemplo con cURL (transcribir):
+
+.. code-block:: bash
+
+   curl -X POST http://localhost:5000/api/transcribe \
+     -H "Content-Type: application/json" \
+     -d '{"text": "Baño Piso 2"}'
+Controladores (Controllers)
+===========================
+
+.. automodule:: src.controllers.routes
+   :members:
+   :undoc-members:
+   :show-inheritance:
 
 Descripción General
 -------------------

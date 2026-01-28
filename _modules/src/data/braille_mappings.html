@@ -57,6 +57,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">Referencia de módulos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development.html">Guía de Desarrollo</a></li>
 </ul>
@@ -114,6 +115,9 @@
     
     <span class="c1"># Signo especial para números</span>
     <span class="n">NUMBER_SIGN</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;⠼&quot;</span>
+    
+    <span class="c1"># Signo especial para mayúsculas (puntos 4,6)</span>
+    <span class="n">CAPITAL_SIGN</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;⠨&quot;</span>
     
     <span class="c1"># Primera Serie (a-j): Puntos 1,2,4,5</span>
     <span class="n">_FIRST_SERIES</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
@@ -257,6 +261,95 @@
         <span class="n">complete</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">get_alphabet_mapping</span><span class="p">())</span>
         <span class="n">complete</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">get_punctuation_mapping</span><span class="p">())</span>
         <span class="k">return</span> <span class="n">complete</span></div>
+
+    
+    <span class="c1"># =========================================================================</span>
+    <span class="c1"># MAPEOS INVERSOS (Braille → Español) - Iteración 2 HU-004</span>
+    <span class="c1"># =========================================================================</span>
+    
+<div class="viewcode-block" id="BrailleMappings.get_inverse_alphabet_mapping">
+<a class="viewcode-back" href="../../../modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_alphabet_mapping">[documentos]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_inverse_alphabet_mapping</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Obtiene el mapeo inverso: Braille Unicode → letra española.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict[str, str]: Diccionario con el mapeo de Braille a letras</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_alphabet_mapping</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+    
+<div class="viewcode-block" id="BrailleMappings.get_inverse_number_mapping">
+<a class="viewcode-back" href="../../../modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_number_mapping">[documentos]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_inverse_number_mapping</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Obtiene el mapeo inverso: Braille → número.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict[str, str]: Diccionario con el mapeo de Braille a números</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_number_mapping</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+    
+<div class="viewcode-block" id="BrailleMappings.get_inverse_punctuation_mapping">
+<a class="viewcode-back" href="../../../modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_punctuation_mapping">[documentos]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_inverse_punctuation_mapping</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Obtiene el mapeo inverso: Braille → puntuación.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict[str, str]: Diccionario con el mapeo de Braille a puntuación</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_punctuation_mapping</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+    
+<div class="viewcode-block" id="BrailleMappings.get_inverse_complete_mapping">
+<a class="viewcode-back" href="../../../modules/data.html#src.data.braille_mappings.BrailleMappings.get_inverse_complete_mapping">[documentos]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_inverse_complete_mapping</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Obtiene el mapeo inverso completo de todos los caracteres.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict[str, str]: Diccionario con todos los mapeos inversos</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">inverse</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">inverse</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">get_inverse_alphabet_mapping</span><span class="p">())</span>
+        <span class="n">inverse</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">get_inverse_punctuation_mapping</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">inverse</span></div>
+
+    
+    <span class="c1"># =========================================================================</span>
+    <span class="c1"># MAPEOS ESPEJO (para escritura manual) - Iteración 2 HU-005</span>
+    <span class="c1"># =========================================================================</span>
+    
+    <span class="c1"># Mapeo de inversión de puntos horizontales: 1↔4, 2↔5, 3↔6</span>
+    <span class="n">_MIRROR_DOT_MAP</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="mi">2</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="mi">3</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="mi">3</span>
+    <span class="p">}</span>
+    
+<div class="viewcode-block" id="BrailleMappings.get_mirror_dot_mapping">
+<a class="viewcode-back" href="../../../modules/data.html#src.data.braille_mappings.BrailleMappings.get_mirror_dot_mapping">[documentos]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_mirror_dot_mapping</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Obtiene el mapeo de inversión de puntos para efecto espejo.</span>
+<span class="sd">        </span>
+<span class="sd">        En escritura manual Braille, se perfora desde el reverso,</span>
+<span class="sd">        por lo que los puntos se invierten horizontalmente:</span>
+<span class="sd">        - Punto 1 ↔ Punto 4</span>
+<span class="sd">        - Punto 2 ↔ Punto 5</span>
+<span class="sd">        - Punto 3 ↔ Punto 6</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            Dict[int, int]: Mapeo de puntos originales a puntos espejo</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_MIRROR_DOT_MAP</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
 </div>
 
 </pre></div>

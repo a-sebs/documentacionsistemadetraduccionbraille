@@ -57,6 +57,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">Referencia de módulos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development.html">Guía de Desarrollo</a></li>
 </ul>
@@ -136,7 +137,7 @@
         <span class="s1">&#39;⠾&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s1">&#39;⠳&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s1">&#39;⠲&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s1">&#39;⠂&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span>
         <span class="s1">&#39;⠆&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s1">&#39;⠒&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="s1">&#39;⠢&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s1">&#39;⠦&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
         <span class="s1">&#39;⠖&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="s1">&#39;⠤&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s1">&#39;⠼&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s1">&#39;⠣&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
-        <span class="s1">&#39;⠜&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="s1">&#39;⠐&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="s1">&#39; &#39;</span><span class="p">:</span> <span class="p">[]</span>
+        <span class="s1">&#39;⠜&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="s1">&#39;⠐&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="s1">&#39;⠨&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="s1">&#39; &#39;</span><span class="p">:</span> <span class="p">[]</span>
     <span class="p">}</span>
     
 <div class="viewcode-block" id="BrailleSignageGenerator.__init__">
@@ -297,7 +298,288 @@
         <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">dot_num</span><span class="p">,</span> <span class="p">(</span><span class="n">dot_x</span><span class="p">,</span> <span class="n">dot_y</span><span class="p">)</span> <span class="ow">in</span> <span class="n">dot_positions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">dot_x</span><span class="p">,</span> <span class="n">dot_y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">BRAILLE_DOT_RADIUS</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">dot_x</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">dot_y</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">dot_num</span><span class="p">))</span></div>
+            <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">dot_x</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">dot_y</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">dot_num</span><span class="p">))</span>
+    
+    <span class="c1"># =========================================================================</span>
+    <span class="c1"># GENERACIÓN ESPEJO (para escritura manual) - Iteración 2 HU-005</span>
+    <span class="c1"># =========================================================================</span>
+    
+    <span class="c1"># Mapeo de inversión de puntos: 1↔4, 2↔5, 3↔6</span>
+    <span class="n">_MIRROR_DOT_MAP</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_mirror_braille_dots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dots</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Invierte horizontalmente los puntos de un carácter Braille.</span>
+<span class="sd">        </span>
+<span class="sd">        Para escritura manual Braille, se perfora desde el reverso del papel,</span>
+<span class="sd">        por lo que los puntos deben invertirse horizontalmente:</span>
+<span class="sd">        </span>
+<span class="sd">        Original:     Espejo:</span>
+<span class="sd">        1 • • 4       4 • • 1</span>
+<span class="sd">        2 • • 5  --&gt;  5 • • 2</span>
+<span class="sd">        3 • • 6       6 • • 3</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            dots: Lista de puntos activos (1-6)</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            list: Lista de puntos invertidos</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_MIRROR_DOT_MAP</span><span class="p">[</span><span class="n">dot</span><span class="p">]</span> <span class="k">for</span> <span class="n">dot</span> <span class="ow">in</span> <span class="n">dots</span><span class="p">]</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_mirrored_braille_char</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">braille_char</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Obtiene el carácter Braille espejo de un carácter dado.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            braille_char: Carácter Braille Unicode</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            str: Carácter Braille invertido horizontalmente</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">braille_char</span> <span class="o">==</span> <span class="s1">&#39; &#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s1">&#39; &#39;</span>
+        
+        <span class="k">if</span> <span class="n">braille_char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_BRAILLE_TO_DOTS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">braille_char</span>
+        
+        <span class="n">original_dots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_BRAILLE_TO_DOTS</span><span class="p">[</span><span class="n">braille_char</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">original_dots</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">braille_char</span>
+        
+        <span class="n">mirrored_dots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mirror_braille_dots</span><span class="p">(</span><span class="n">original_dots</span><span class="p">)</span>
+        
+        <span class="c1"># Buscar el carácter Braille que corresponde a los puntos invertidos</span>
+        <span class="n">mirrored_dots_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">mirrored_dots</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">char</span><span class="p">,</span> <span class="n">dots</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_BRAILLE_TO_DOTS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">dots</span><span class="p">)</span> <span class="o">==</span> <span class="n">mirrored_dots_set</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">char</span>
+        
+        <span class="k">return</span> <span class="n">braille_char</span>
+    
+<div class="viewcode-block" id="BrailleSignageGenerator.generate_mirror_pdf">
+<a class="viewcode-back" href="../../../modules/core.html#src.core.signage_generator.BrailleSignageGenerator.generate_mirror_pdf">[documentos]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_mirror_pdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">original_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">braille_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BytesIO</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Genera un documento PDF con representación ESPEJO del texto Braille</span>
+<span class="sd">        para usar como guía en la escritura manual con punzón y regleta.</span>
+<span class="sd">        </span>
+<span class="sd">        Características del PDF espejo:</span>
+<span class="sd">        - Texto invertido horizontalmente (derecha a izquierda)</span>
+<span class="sd">        - Puntos Braille invertidos (1↔4, 2↔5, 3↔6)</span>
+<span class="sd">        - Instrucciones de uso incluidas</span>
+<span class="sd">        - Marcas de alineación para regleta</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            original_text (str): Texto original en español</span>
+<span class="sd">            braille_text (str): Texto transcrito a Braille</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            BytesIO: Buffer con el contenido del PDF espejo</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">buffer</span> <span class="o">=</span> <span class="n">BytesIO</span><span class="p">()</span>
+        <span class="n">pdf_canvas</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">Canvas</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">pagesize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">page_size</span><span class="p">)</span>
+        
+        <span class="c1"># Configurar título del documento</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setTitle</span><span class="p">(</span><span class="s2">&quot;Guía de Perforación Manual Braille - Espejo&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Posición inicial</span>
+        <span class="n">x_pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MARGIN_LEFT</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">y_pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">page_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">MARGIN_TOP</span> <span class="o">*</span> <span class="n">mm</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar título principal</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica-Bold&quot;</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFillColor</span><span class="p">(</span><span class="n">black</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="s2">&quot;GUÍA DE PERFORACIÓN MANUAL BRAILLE&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar subtítulo</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica&quot;</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="s2">&quot;Impresión en Espejo para Escritura Manual&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar línea separadora</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setStrokeColor</span><span class="p">(</span><span class="n">grey</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">page_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">MARGIN_LEFT</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar texto original</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica-Bold&quot;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFillColor</span><span class="p">(</span><span class="n">black</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Texto original: </span><span class="se">\&quot;</span><span class="si">{</span><span class="n">original_text</span><span class="si">}</span><span class="se">\&quot;</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar instrucciones</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica-Bold&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="s2">&quot;⚠️ INSTRUCCIONES DE USO:&quot;</span><span class="p">)</span>
+        
+        <span class="n">instructions</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s2">&quot;1. Colocar esta hoja DEBAJO del papel a perforar&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;2. El lado impreso debe quedar hacia ARRIBA (visible)&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;3. Perforar siguiendo los puntos de DERECHA a IZQUIERDA&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;4. Al voltear el papel, el Braille será legible correctamente&quot;</span>
+        <span class="p">]</span>
+        
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica&quot;</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">instruction</span> <span class="ow">in</span> <span class="n">instructions</span><span class="p">:</span>
+            <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">mm</span>
+            <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">x_pos</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="n">instruction</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar línea separadora</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setStrokeColor</span><span class="p">(</span><span class="n">grey</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">page_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">MARGIN_LEFT</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">)</span>
+        
+        <span class="c1"># Indicador de dirección</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica-Bold&quot;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFillColor</span><span class="p">(</span><span class="n">black</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">,</span> <span class="s2">&quot;←← DIRECCIÓN DE ESCRITURA (derecha a izquierda)&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Mover posición para Braille espejo</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">mm</span>
+        
+        <span class="c1"># Invertir el orden del texto (derecha a izquierda)</span>
+        <span class="n">reversed_braille</span> <span class="o">=</span> <span class="n">braille_text</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        
+        <span class="c1"># Dibujar representación Braille ESPEJO</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_mirror_braille_text</span><span class="p">(</span><span class="n">pdf_canvas</span><span class="p">,</span> <span class="n">reversed_braille</span><span class="p">,</span> <span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">)</span>
+        
+        <span class="c1"># Agregar marcas de alineación para regleta</span>
+        <span class="n">y_pos</span> <span class="o">-=</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_alignment_marks</span><span class="p">(</span><span class="n">pdf_canvas</span><span class="p">,</span> <span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">)</span>
+        
+        <span class="c1"># Agregar leyenda del cuadratín espejo</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_mirror_legend</span><span class="p">(</span><span class="n">pdf_canvas</span><span class="p">)</span>
+        
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="n">buffer</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">buffer</span></div>
+
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_mirror_braille_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pdf_canvas</span><span class="p">:</span> <span class="n">canvas</span><span class="o">.</span><span class="n">Canvas</span><span class="p">,</span> 
+                                   <span class="n">braille_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">x_start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y_start</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Dibuja el texto Braille con puntos invertidos (espejo) en el PDF.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            pdf_canvas: Canvas de ReportLab</span>
+<span class="sd">            braille_text: Texto en Braille Unicode (ya invertido en orden)</span>
+<span class="sd">            x_start: Posición X inicial</span>
+<span class="sd">            y_start: Posición Y inicial</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">x_pos</span> <span class="o">=</span> <span class="n">x_start</span>
+        <span class="n">y_pos</span> <span class="o">=</span> <span class="n">y_start</span>
+        
+        <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">braille_text</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">char</span> <span class="o">==</span> <span class="s1">&#39; &#39;</span><span class="p">:</span>
+                <span class="n">x_pos</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">BRAILLE_CELL_WIDTH</span> <span class="o">*</span> <span class="n">mm</span>
+                <span class="k">continue</span>
+            
+            <span class="k">if</span> <span class="n">char</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_BRAILLE_TO_DOTS</span><span class="p">:</span>
+                <span class="n">original_dots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_BRAILLE_TO_DOTS</span><span class="p">[</span><span class="n">char</span><span class="p">]</span>
+                <span class="c1"># Invertir los puntos horizontalmente</span>
+                <span class="n">mirrored_dots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mirror_braille_dots</span><span class="p">(</span><span class="n">original_dots</span><span class="p">)</span> <span class="k">if</span> <span class="n">original_dots</span> <span class="k">else</span> <span class="p">[]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_draw_braille_cell</span><span class="p">(</span><span class="n">pdf_canvas</span><span class="p">,</span> <span class="n">mirrored_dots</span><span class="p">,</span> <span class="n">x_pos</span><span class="p">,</span> <span class="n">y_pos</span><span class="p">)</span>
+                <span class="n">x_pos</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">BRAILLE_CELL_WIDTH</span> <span class="o">*</span> <span class="n">mm</span>
+            
+            <span class="c1"># Salto de línea si se alcanza el margen derecho</span>
+            <span class="k">if</span> <span class="n">x_pos</span> <span class="o">&gt;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">page_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">MARGIN_LEFT</span> <span class="o">*</span> <span class="n">mm</span><span class="p">):</span>
+                <span class="n">x_pos</span> <span class="o">=</span> <span class="n">x_start</span>
+                <span class="n">y_pos</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">LINE_SPACING</span> <span class="o">*</span> <span class="n">mm</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_alignment_marks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pdf_canvas</span><span class="p">:</span> <span class="n">canvas</span><span class="o">.</span><span class="n">Canvas</span><span class="p">,</span> 
+                               <span class="n">x_start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y_start</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Dibuja marcas de alineación para la regleta Braille.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            pdf_canvas: Canvas de ReportLab</span>
+<span class="sd">            x_start: Posición X inicial</span>
+<span class="sd">            y_start: Posición Y inicial</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica&quot;</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFillColor</span><span class="p">(</span><span class="n">black</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">x_start</span><span class="p">,</span> <span class="n">y_start</span><span class="p">,</span> <span class="s2">&quot;Marcas de alineación para regleta:&quot;</span><span class="p">)</span>
+        
+        <span class="n">y_start</span> <span class="o">-=</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setStrokeColor</span><span class="p">(</span><span class="n">grey</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar marcas verticales cada 6mm (ancho de celda estándar)</span>
+        <span class="n">num_marks</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">page_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">MARGIN_LEFT</span> <span class="o">*</span> <span class="n">mm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">mm</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_marks</span><span class="p">):</span>
+            <span class="n">mark_x</span> <span class="o">=</span> <span class="n">x_start</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">mm</span><span class="p">)</span>
+            <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">mark_x</span><span class="p">,</span> <span class="n">y_start</span><span class="p">,</span> <span class="n">mark_x</span><span class="p">,</span> <span class="n">y_start</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">mm</span><span class="p">)</span>
+        
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setStrokeColor</span><span class="p">(</span><span class="n">black</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_mirror_legend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pdf_canvas</span><span class="p">:</span> <span class="n">canvas</span><span class="o">.</span><span class="n">Canvas</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Dibuja una leyenda explicativa del cuadratín Braille espejo.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            pdf_canvas: Canvas de ReportLab</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">legend_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">MARGIN_LEFT</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">legend_y</span> <span class="o">=</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">mm</span>
+        
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica-Bold&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFillColor</span><span class="p">(</span><span class="n">black</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">legend_x</span><span class="p">,</span> <span class="n">legend_y</span><span class="p">,</span> <span class="s2">&quot;Cuadratín ESPEJO (puntos invertidos):&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Dibujar ejemplo comparativo</span>
+        <span class="n">legend_y</span> <span class="o">-=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica&quot;</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+        
+        <span class="c1"># Original</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">legend_x</span><span class="p">,</span> <span class="n">legend_y</span><span class="p">,</span> <span class="s2">&quot;Original:&quot;</span><span class="p">)</span>
+        <span class="n">cell_x</span> <span class="o">=</span> <span class="n">legend_x</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_mini_cuadratin</span><span class="p">(</span><span class="n">pdf_canvas</span><span class="p">,</span> <span class="n">cell_x</span><span class="p">,</span> <span class="n">legend_y</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+        
+        <span class="c1"># Flecha</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">cell_x</span> <span class="o">+</span> <span class="mi">15</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">legend_y</span> <span class="o">-</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="s2">&quot;→&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Espejo</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">cell_x</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">legend_y</span><span class="p">,</span> <span class="s2">&quot;Espejo:&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_mini_cuadratin</span><span class="p">(</span><span class="n">pdf_canvas</span><span class="p">,</span> <span class="n">cell_x</span> <span class="o">+</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">mm</span><span class="p">,</span> <span class="n">legend_y</span><span class="p">,</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+        
+        <span class="c1"># Explicación</span>
+        <span class="n">legend_y</span> <span class="o">-=</span> <span class="mi">18</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFont</span><span class="p">(</span><span class="s2">&quot;Helvetica&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+        <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">legend_x</span><span class="p">,</span> <span class="n">legend_y</span><span class="p">,</span> <span class="s2">&quot;Los puntos 1,2,3 (izquierda) ↔ puntos 4,5,6 (derecha)&quot;</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_mini_cuadratin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pdf_canvas</span><span class="p">:</span> <span class="n">canvas</span><span class="o">.</span><span class="n">Canvas</span><span class="p">,</span> 
+                              <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dots</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Dibuja un mini cuadratín para la leyenda.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            pdf_canvas: Canvas de ReportLab</span>
+<span class="sd">            x: Posición X</span>
+<span class="sd">            y: Posición Y</span>
+<span class="sd">            dots: Lista de puntos activos</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">spacing</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">mm</span>
+        <span class="n">radius</span> <span class="o">=</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">mm</span>
+        
+        <span class="n">dot_positions</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span>
+            <span class="mi">2</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">spacing</span><span class="p">),</span>
+            <span class="mi">3</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">spacing</span><span class="p">),</span>
+            <span class="mi">4</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">spacing</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span>
+            <span class="mi">5</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">spacing</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">spacing</span><span class="p">),</span>
+            <span class="mi">6</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">spacing</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">spacing</span><span class="p">),</span>
+        <span class="p">}</span>
+        
+        <span class="k">for</span> <span class="n">dot_num</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+            <span class="n">dot_x</span><span class="p">,</span> <span class="n">dot_y</span> <span class="o">=</span> <span class="n">dot_positions</span><span class="p">[</span><span class="n">dot_num</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">dot_num</span> <span class="ow">in</span> <span class="n">dots</span><span class="p">:</span>
+                <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFillColor</span><span class="p">(</span><span class="n">black</span><span class="p">)</span>
+                <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">dot_x</span><span class="p">,</span> <span class="n">dot_y</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">setFillColor</span><span class="p">(</span><span class="n">grey</span><span class="p">)</span>
+                <span class="n">pdf_canvas</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">dot_x</span><span class="p">,</span> <span class="n">dot_y</span><span class="p">,</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
 
 </pre></div>
 

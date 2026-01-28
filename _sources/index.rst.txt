@@ -30,6 +30,7 @@ a Braille y generar señalética imprimible de alta calidad.
    
    installation
    usage
+   api
    modules
    development
 

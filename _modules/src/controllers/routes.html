@@ -57,6 +57,8 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Guía de Instalación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Guía de Uso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html#documentacion-interactiva-swagger">Documentación interactiva (Swagger)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API y Documentación interactiva (Swagger)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules.html">Referencia de módulos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development.html">Guía de Desarrollo</a></li>
 </ul>
@@ -188,9 +190,7 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Endpoint para generar señalética Braille en formato PDF.</span>
 
-<span class="sd">    Request JSON:</span>
-
-<span class="sd">    .. code-block:: json</span>
+<span class="sd">    Request JSON ejemplo::</span>
 
 <span class="sd">        {</span>
 <span class="sd">            &quot;original_text&quot;: &quot;texto original&quot;,</span>
@@ -198,7 +198,6 @@
 <span class="sd">        }</span>
 
 <span class="sd">    Returns:</span>
-
 <span class="sd">        PDF: Archivo PDF con la señalética</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">get_json</span><span class="p">()</span>
